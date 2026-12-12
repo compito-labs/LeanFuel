@@ -272,6 +272,11 @@ html[dir=ltr] .so,html[dir=ltr] .sh{text-align:left}
 #intro video{width:100%;height:100%;object-fit:contain}
 #intro.out{opacity:0;visibility:hidden;pointer-events:none}
 .allw{display:flex;align-items:center;gap:8px;margin:2px 0 10px;font-size:.88rem;color:var(--gold,#39ff6e)}.allw input{width:18px;height:18px;accent-color:#39ff6e}
+.fh{font-size:.74rem;line-height:1.55;margin-top:6px;text-align:center}.fh.e{color:#ff9d8a}.fh.w{color:#ffd37a}
+input.bad{border-color:#ff6b57!important;box-shadow:0 0 0 4px rgba(255,107,87,.16)!important}input.warn{border-color:#ffc247!important}
+.swm{display:flex;background:rgba(0,0,0,.34);border-radius:20px;padding:5px;gap:4px;margin:0 0 8px}.swm button{flex:1;font:inherit;font-size:.76rem;color:var(--mu);background:none;border:0;border-radius:16px;padding:10px 2px;cursor:pointer;transition:.3s}.swm button.on{background:linear-gradient(135deg,var(--cream),var(--gold) 55%,var(--cu));color:#02130a;font-weight:800}.swc{font-size:.8rem;color:var(--mu);margin:0 4px 10px;line-height:1.6}
+.swx{width:100%;font:inherit;font-size:.85rem;color:#ff9d8a;background:rgba(255,107,87,.08);border:1px solid rgba(255,107,87,.35);border-radius:16px;padding:11px;margin-bottom:12px;cursor:pointer}
+.tst{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:200;max-width:88vw;padding:12px 18px;border-radius:16px;background:rgba(3,12,8,.96);border:1px solid var(--gold);color:var(--tx);font-size:.88rem;opacity:0;pointer-events:none;transition:.35s;text-align:center}.tst.on{opacity:1;transform:translate(-50%,0)}
 .fg{margin:10px 0 4px;font-family:Lalezar,sans-serif;color:#b8ffcf}.fcs{display:flex;flex-wrap:wrap;gap:6px}
 .fc{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:16px;border:1px solid rgba(57,255,110,.2);background:rgba(255,255,255,.05);color:#f2fff6;font:inherit;font-size:.8rem;cursor:pointer;opacity:.45}
 .fc img{width:26px;height:26px;border-radius:50%;object-fit:cover}.fc.on{opacity:1;border-color:#39ff6e;background:rgba(57,255,110,.14)}
@@ -329,8 +334,9 @@ var p=v.play();if(p&&p.catch)p.catch(function(){setTimeout(end,1200)});setTimeou
   <div class="seg" id="sex"><button data-v="m" class="on">ذكر</button><button data-v="f">أنثى</button></div>
   <div class="row"><div><label>الاسم</label><input id="fn" type="text" autocomplete="given-name" maxlength="30"></div><div><label>اللقب</label><input id="ln" type="text" autocomplete="family-name" maxlength="30"></div></div>
   <div class="hint" style="margin:-4px 0 8px">يظهر اسمك في ملف PDF</div>
-  <div class="row"><div><label>العمر (سنة)</label><input id="age" type="number" inputmode="numeric" placeholder="25"></div><div><label>الوزن (كغ)</label><input id="wt" type="number" inputmode="decimal" placeholder="75"></div></div>
-  <div class="row"><div><label>الطول (سم)</label><input id="ht" type="number" inputmode="numeric" placeholder="175"></div><div><label>الدهون % (اختياري)</label><input id="bf" type="number" inputmode="decimal" placeholder="15"></div></div>
+  <div class="row"><div><label>العمر (سنة)</label><input id="age" type="number" inputmode="numeric" placeholder="25"><div class="fh" id="h-age"></div></div><div><label>الوزن (كغ)</label><input id="wt" type="number" inputmode="decimal" placeholder="75"><div class="fh" id="h-wt"></div></div></div>
+  <div class="row"><div><label>الطول (سم)</label><input id="ht" type="number" inputmode="numeric" placeholder="175"><div class="fh" id="h-ht"></div></div><div><label>الدهون % (اختياري)</label><input id="bf" type="number" inputmode="decimal" placeholder="15"><div class="fh" id="h-bf"></div></div></div>
+  <div class="fh" id="h-bmi" style="margin:-6px 0 10px"></div>
   <label>مستوى النشاط</label>
   <select id="act2" style="margin-bottom:14px">
     <option value="1.2">خامل – عمل مكتبي بلا رياضة</option>
@@ -378,7 +384,7 @@ var p=v.play();if(p&&p.catch)p.catch(function(){setTimeout(end,1200)});setTimeou
 
 <section class="pg" id="pgp">
  <div class="gl card"><h2>⚖️ وزني وتقدّمي</h2>
-  <div class="row"><div><label>وزنك اليوم (كغ)</label><input id="wtin" type="number" inputmode="decimal" placeholder="75.5"></div><div style="display:flex;align-items:flex-end"><button class="btn" id="wadd">سجّل</button></div></div>
+  <div class="row"><div><label>وزنك اليوم (كغ)</label><input id="wtin" type="number" inputmode="decimal" placeholder="75.5"><div class="fh" id="h-wtin"></div></div><div style="display:flex;align-items:flex-end"><button class="btn" id="wadd">سجّل</button></div></div>
   <div class="lg" id="wsum"></div><div id="wch" style="margin-top:12px"></div>
   <div class="hint" id="wtr" style="font-size:.9rem;line-height:1.8;margin-top:10px"></div><button class="btn o hide" id="wapply" style="margin-top:8px"></button>
   <div id="wlist" style="margin-top:10px"></div></div>
@@ -408,12 +414,12 @@ var p=v.play();if(p&&p.catch)p.catch(function(){setTimeout(end,1200)});setTimeou
 </nav>
 </main>
 
-<div class="sheet" id="sws"><div class="sp"><h2 id="swt">بدّل المصدر</h2><label class="allw"><input type="checkbox" id="swall" checked><span>تطبيق على كل الأيام السبعة</span></label><div id="swl"></div></div></div>
+<div class="sheet" id="sws"><div class="sp"><h2 id="swt">بدّل المصدر</h2><div class="swm" id="swm"><button data-m="food" class="on">كل ظهور لهذا الصنف</button><button data-m="meal">هذه الوجبة كل الأيام</button><button data-m="one">هذه فقط</button></div><div class="swc" id="swc"></div><button class="swx" id="swex">🚫 لا آكل هذا الصنف، احذفه من برنامجي</button><div id="swl"></div></div></div>
 <div class="sheet" id="fds"><div class="sp"><h2>🍴 اختر أكلك المفضل</h2><p class="hint">أزل ما لا يناسبك ولن يدخل في برنامجك. يمكنك تغييره في أي وقت.</p><div id="fdl"></div><button class="btn" id="fdok" style="margin-top:12px;position:sticky;bottom:0">تم</button></div></div>
 <div class="sheet" id="shs"><div class="sp"><h2>🛒 قائمة مشتريات الأسبوع</h2><p class="hint">الكميات للشراء (قبل الطبخ) وتقريبية. المس الصنف عند شرائه.</p><div class="shbar"><b id="shp"></b><label class="sw2"><input type="checkbox" id="shhb"><span>إخفاء ما تم شراؤه</span></label></div><div id="shl"></div><div class="pa" style="margin-top:12px"><button class="btn" id="shsend">📤 إرسال / مشاركة</button><button class="btn o" id="shcopy">📋 نسخ</button></div></div></div>
 <div class="sheet" id="lbx"><img id="lbi" alt=""></div>
 <div id="pdfm"><div class="pv"><img id="pvimg" alt=""></div><p class="hint" style="text-align:center">المس الصفحة للتكبير والتصغير</p>
-<div class="pa"><button class="btn" id="pdfsave">💾 حفظ / مشاركة PDF</button><button class="btn o" id="imgsave">🖼 حفظ كصورة</button><button class="btn o" id="pdfopen">👁 فتح الملف</button><button class="btn o" id="pdfx">✕ إغلاق</button></div></div>
+<div class="pa"><button class="btn" id="pdfsave">💾 حفظ PDF</button><button class="btn o" id="imgsave">🖼 حفظ كصورة</button><button class="btn o" id="imgshare" style="grid-column:1/-1">📤 مشاركة</button><button class="btn o" id="pdfopen">👁 فتح الملف</button><button class="btn o" id="pdfx">✕ إغلاق</button></div></div>
 <script src="js/config.js"></script>
 <script>
 
@@ -536,14 +542,25 @@ function makePlan(){
 function openInfo(){const r=(14-(cycOff()%15)+15)%15;$('openinfo').innerHTML=r===0?'🎉 <b>اليوم وجبتك المفتوحة!</b> استمتع بها.':'🎉 وجبتك المفتوحة القادمة بعد <b>'+r+'</b> '+(r<=10&&r>2?'أيام':'يوم')+' — تأتي كل 15 يومًا.'}
 const gsw=()=>{try{const s=JSON.parse(localStorage.getItem('lf_sw'));return s&&s.sd===seed?s:{sd:seed,k:{}}}catch(e){return{sd:seed,k:{}}}};
 function amtFor(nf,tgt,cur){let g;if(nf.r==='P')g=tgt/nf.p*100;else if(nf.r==='C')g=tgt/nf.c*100;else if(nf.r==='F')g=tgt/nf.f*100;else g=cur;const mx={P:450,C:700,F:nf.f<20?200:80,V:300}[nf.r],u=nf.u||5;return Math.max(u,Math.round(Math.min(g,mx)/u)*u)}
+function swapFood(old,idx){const s=gsw(),E=exSet(),nf=FD[idx];let n=0,fb=0;
+ PLAN.forEach((day,d)=>day.forEach((ml,mi)=>{if(ml.open)return;ml.rows.forEach((row,ri)=>{if(row[0]!==old)return;let t=idx;
+  if(!nf.s.includes(ml.sl)){const alt=FD.filter(f=>f.r===old.r&&f!==old&&f.s.includes(ml.sl)&&!E.has(f.i));if(!alt.length)return;t=FD.indexOf(alt[(d+mi)%alt.length]);fb++}
+  applySwap(d,mi,ri,t,false);s.k[d+'|'+mi+'|'+ri]=t;n++})}));
+ localStorage.setItem('lf_sw',JSON.stringify(s));renderPlan();return[n,fb]}
 function swapAll(mi,ri,idx){const s=gsw();for(let d=0;d<PLAN.length;d++){const ml=PLAN[d][mi];if(!ml||ml.open||!ml.rows[ri])continue;applySwap(d,mi,ri,idx,false);s.k[d+'|'+mi+'|'+ri]=idx}localStorage.setItem('lf_sw',JSON.stringify(s));renderPlan()}
 function applySwap(d,mi,ri,idx,save){const ml=PLAN[d][mi],row=ml.rows[ri],nf=FD[idx];ml.rows[ri]=[nf,amtFor(nf,row[2],row[1]),row[2]];ml.t=sumT(ml.rows);if(save){const s=gsw();s.k[d+'|'+mi+'|'+ri]=idx;localStorage.setItem('lf_sw',JSON.stringify(s));renderPlan()}}
 function reapply(){const s=gsw();Object.keys(s.k).forEach(k=>{const[d,mi,ri]=k.split('|').map(Number);const ml=PLAN[d]&&PLAN[d][mi];if(ml&&!ml.open&&ml.rows[ri])applySwap(d,mi,ri,s.k[k],false)})}
-let SWK=null;
-function openSwap(d,mi,ri){const ml=PLAN[d][mi],row=ml.rows[ri],x=row[0];SWK={d,mi,ri};
+let SWK=null,SWM='food';
+const swOcc=x=>{let n=0;PLAN.forEach(day=>day.forEach(ml=>{if(!ml.open)ml.rows.forEach(r=>{if(r[0]===x)n++})}));return n};
+function openSwap(d,mi,ri){SWK={d,mi,ri};fillSw();$('sws').classList.add('on')}
+function fillSw(){const{d,mi,ri}=SWK,ml=PLAN[d][mi],row=ml.rows[ri],x=row[0],E=exSet();
+ let L=FD.filter(f=>f.r===x.r&&f!==x&&f.s.includes(ml.sl));const L2=L.filter(f=>!E.has(f.i));if(L2.length)L=L2;
  $('swt').textContent='بدّل '+RL[x.r]+' – '+x.n;
- $('swl').innerHTML=FD.filter(f=>f.r===x.r&&f.s.includes(ml.sl)&&f!==x).map(f=>{const g=amtFor(f,row[2],row[1]);return `<button class="so" data-i="${FD.indexOf(f)}"><img class="fi" src="assets/foods/f-${f.i}.jpg" alt=""><div class="nm"><b>${f.n}</b><small>${Math.round(f.k*g/100)} سعرة</small></div><em><b>${f.u?(g/f.u)+' '+f.ul:g+' غ'}</b></em></button>`}).join('');
- $('sws').classList.add('on')}
+ document.querySelectorAll('#swm button').forEach(b=>b.classList.toggle('on',b.dataset.m===SWM));
+ $('swc').textContent=SWM==='food'?M('سيُبدَّل هذا الصنف في كل وجبة يظهر فيها: '+swOcc(x)+' مرة هذا الأسبوع.','Cet aliment sera remplacé dans chaque repas où il apparaît : '+swOcc(x)+' fois cette semaine.','This food will be replaced in every meal where it appears: '+swOcc(x)+' times this week.'):SWM==='meal'?M('سيُبدَّل هذا الصنف في '+ml.nm+' طوال الأيام السبعة.','Remplacé dans ce repas pendant les 7 jours.','Replaced in this meal for all 7 days.'):M('سيُبدَّل في وجبة اليوم '+(d+1)+' فقط.','Remplacé uniquement dans le repas du jour '+(d+1)+'.','Replaced only in the meal of day '+(d+1)+'.');
+ $('swl').innerHTML=L.map(f=>{const g=amtFor(f,row[2],row[1]);return `<button class="so" data-i="${FD.indexOf(f)}"><img class="fi" src="assets/foods/f-${f.i}.jpg" alt=""><div class="nm"><b>${f.n}</b><small>${Math.round(f.k*g/100)} سعرة</small></div><em><b>${f.u?(g/f.u)+' '+f.ul:g+' غ'}</b></em></button>`}).join('')}
+function M(a,f,e){return window.LANG==='fr'?f:window.LANG==='en'?e:a}
+function toast(m){let t=$('tst');if(!t){t=document.createElement('div');t.id='tst';t.className='tst';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2800)}
 function renderPlan(){
   $('days').innerHTML=PLAN.map((m,i)=>`<button class="${i===DAY?'on':''}" data-i="${i}">اليوم ${i+1}${m.some(x=>x.open)?' 🎉':''}</button>`).join('');
   $('days').querySelectorAll('button').forEach(b=>b.onclick=()=>{DAY=+b.dataset.i;renderPlan()});
@@ -556,9 +573,26 @@ function renderPlan(){
     return `<div class="pd" ${d!==DAY?'style="display:none"':''}>${h}<div class="tot">المجموع: ${Math.round(tk)} سعرة · بروتين ${Math.round(tp)} غ · كربوهيدرات ${Math.round(tc)} غ · دهون ${Math.round(tf)} غ</div></div>`};
   $('plan').innerHTML=PLAN.map((m,d)=>one(m,d)).join('');updProg();openInfo()
 }
+function fh(id,m,l){const h=$('h-'+id),i=$(id);if(h){h.textContent=m||'';h.className='fh'+(m?' '+l:'')}if(i){i.classList.toggle('bad',!!m&&l==='e');i.classList.toggle('warn',!!m&&l==='w')}}
+const nv=id=>{const v=$(id).value;return v===''?null:+v};
+function chkField(id){const v=nv(id);let m='';if(v===null||isNaN(v)){fh(id,'');return true}
+ if(id==='age'){if(!(v>=18&&v<=75))m=M('العمر المسموح من 18 إلى 75 سنة.','Âge autorisé : de 18 à 75 ans.','Allowed age: 18 to 75 years.')}
+ else if(id==='wt'){if(v<40)m=M('الوزن أقل من 40 كغ. تأكد من القيمة واكتبها بالكيلوغرام.','Poids inférieur à 40 kg. Vérifiez la valeur (en kilogrammes).','Weight is below 40 kg. Check the value (in kilograms).');else if(v>250)m=M('الوزن أكبر من 250 كغ. تأكد من القيمة واكتبها بالكيلوغرام لا بالرطل.','Poids supérieur à 250 kg. Vérifiez la valeur (en kilogrammes, pas en livres).','Weight is above 250 kg. Check the value (in kilograms, not pounds).')}
+ else if(id==='ht'){if(v>=1.2&&v<=2.4)m=M('اكتب الطول بالسنتيمتر وليس بالمتر: '+Math.round(v*100)+' بدل '+v+'.','Écrivez la taille en centimètres, pas en mètres : '+Math.round(v*100)+' au lieu de '+v+'.','Enter height in centimeters, not meters: '+Math.round(v*100)+' instead of '+v+'.');else if(v<140||v>230)m=M('الطول المسموح من 140 إلى 230 سم.','Taille autorisée : de 140 à 230 cm.','Allowed height: 140 to 230 cm.')}
+ else if(id==='bf'){if(v<4||v>60)m=M('نسبة الدهون من 4 إلى 60 بالمئة. اتركها فارغة إن لم تعرفها.','Taux de graisse de 4 à 60 %. Laissez vide si vous ne le connaissez pas.','Body fat from 4 to 60%. Leave blank if you don\'t know it.')}
+ fh(id,m,'e');return !m}
+function chkBmi(){const w=nv('wt'),h=nv('ht'),b=$('h-bmi');let bad=false;
+ if(w>=40&&w<=250&&h>=140&&h<=230){const q=w/((h/100)*(h/100));if(q<16||q>45){bad=true;b.textContent=M('⚠️ مؤشر كتلة الجسم ≈ '+q.toFixed(1)+': الوزن لا يتناسب مع الطول، راجع القيمتين.','⚠️ IMC ≈ '+q.toFixed(1)+' : le poids ne correspond pas à la taille, vérifiez les deux valeurs.','⚠️ BMI ≈ '+q.toFixed(1)+': weight doesn\'t match height, please check both.');b.className='fh w';return true}}
+ b.textContent='';b.className='fh';return bad}
+function validateForm(){let first=null;['age','wt','ht','bf'].forEach(id=>{const v=nv(id);let ok=true;if(v===null){if(id!=='bf'){fh(id,M('هذا الحقل مطلوب.','Ce champ est obligatoire.','This field is required.'),'e');ok=false}else fh(id,'')}else ok=chkField(id);if(!ok&&!first)first=id});chkBmi();return first}
+(()=>{const ML={age:2,wt:2,ht:3,bf:1};['age','wt','ht','bf'].forEach(id=>{const el=$(id);el.addEventListener('input',()=>{if(el.value.length>=ML[id]||el.classList.contains('bad'))chkField(id);chkBmi()});el.addEventListener('change',()=>{chkField(id);chkBmi()})});
+ $('wtin').addEventListener('input',()=>{const v=nv('wtin'),L=gw().filter(x=>dayK(x.t)!==dayK(Date.now())),pv=L[L.length-1];let m='',l='e';
+  if(v!==null&&String(v).length>=2){if(v<30||v>300)m=M('الوزن بين 30 و300 كغ.','Le poids doit être entre 30 et 300 kg.','Weight must be between 30 and 300 kg.');else if(pv&&Math.abs(v-pv.w)>=5){m=M('آخر وزن سجّلته '+pv.w+' كغ، تأكد من القيمة.','Dernier poids enregistré : '+pv.w+' kg, vérifiez la valeur.','Last logged weight: '+pv.w+' kg, check the value.');l='w'}}fh('wtin',m,l)})})();
 function calc(auto){
   const age=+$('age').value,w=+$('wt').value,h=+$('ht').value,bf=$('bf').value?+$('bf').value:null,af=+$('act2').value,e=$('ferr');
-  if(!(age>=18&&age<=75)||!(w>=40&&w<=250)||!(h>=140&&h<=230)||(bf!==null&&!(bf>=4&&bf<=60))){e.textContent='تحقق من القيم: العمر 18–75، الوزن 40–250 كغ، الطول 140–230 سم، الدهون 4–60%.';return}
+  const bad=validateForm();
+  if(bad){e.textContent=M('صحّح الحقل الملوّن بالأحمر ثم أعد المحاولة.','Corrigez le champ en rouge puis réessayez.','Fix the field marked in red and try again.');const el=$(bad);try{el.scrollIntoView({block:'center',behavior:'smooth'});el.focus({preventScroll:true})}catch(_){}hap(40);return}
+  if(typeof auto!=='number'&&chkBmi()&&!confirm(M('مؤشر كتلة الجسم يبدو غير معتاد ('+(w/((h/100)*(h/100))).toFixed(1)+'). هل الوزن '+w+' كغ والطول '+h+' سم صحيحان؟','L\'IMC semble inhabituel ('+(w/((h/100)*(h/100))).toFixed(1)+'). Le poids '+w+' kg et la taille '+h+' cm sont-ils corrects ?','The BMI looks unusual ('+(w/((h/100)*(h/100))).toFixed(1)+'). Are '+w+' kg and '+h+' cm correct?')))return;
   e.textContent='';
   if(typeof auto!=='number'){const q=quota();if(q){const cn=SRVQ?Math.max(SRVQ.n,q.c.n):q.c.n;if(cn>=q.lim){e.textContent='استعملت حساباتك لهذا الشهر ('+q.lim+' من '+q.lim+'). يتجدد في '+new Date(q.next).toLocaleDateString((LANG==='ar'?'ar-DZ':LANG))+(q.lim===1?'. للمزيد رقِّ إلى اشتراك 3 أشهر (حسابان شهريًا) أو اشتراك سنة (غير محدود).':'. للمزيد رقِّ إلى اشتراك سنة (حسابات غير محدودة).');return}q.c.n=cn+1;localStorage.setItem('lf_calc',JSON.stringify(q.c));if(SRVQ){SRVQ.n=cn;srvInc(SRVQ)}qhint()}}
   const lbm=bf!==null?w*(1-bf/100):null;
@@ -675,10 +709,15 @@ let PB=null,PI=null;
 async function openReport(){if(!T||!PLAN.length||!LAST)return;const b=$('dl'),t=b.textContent;b.textContent='…جارٍ إعداد الملف';b.disabled=true;
  try{let cv=await report();try{PI=await new Promise((r,j)=>{try{cv.toBlob(r,'image/jpeg',.93)}catch(e){j(e)}})}catch(e){cv=await report(true);PI=await new Promise(r=>cv.toBlob(r,'image/jpeg',.93))}PB=pdfFromJpeg(new Uint8Array(await PI.arrayBuffer()),cv.width,cv.height);$('pvimg').src=URL.createObjectURL(PI);$('pvimg').classList.remove('z');$('pdfm').classList.add('on')}catch(e){alert('تعذّر إنشاء الملف، أعد المحاولة.')}
  b.textContent=t;b.disabled=false}
-async function saveBlob(b,name,type){if(window.Android&&Android.saveFile){const r=new FileReader();r.onload=()=>Android.saveFile(String(r.result).split(',')[1],name,type);r.readAsDataURL(b);return}const f=new File([b],name,{type});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'برنامجي الغذائي – FORMA'});return}}catch(e){if(e&&e.name==='AbortError')return}
- const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000)}
+const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+/* share=false: حفظ فعلي على الجهاز (على iOS قائمة المشاركة هي الطريق الوحيد للحفظ في الصور) · share=true: مشاركة */
+async function saveBlob(b,name,type,share){if(window.Android&&Android.saveFile){const r=new FileReader();r.onload=()=>{const d=String(r.result).split(',')[1];if(share&&Android.shareFile)Android.shareFile(d,name,type);else Android.saveFile(d,name,type)};r.readAsDataURL(b);return}
+ const f=new File([b],name,{type});
+ if(share||IOS){try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'برنامجي الغذائي – FORMA'});return}}catch(e){if(e&&e.name==='AbortError')return}}
+ const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000);toast(M('تم الحفظ في التنزيلات ✓','Enregistré dans les téléchargements ✓','Saved to downloads ✓'))}
 $('pdfsave').onclick=()=>PB&&saveBlob(PB,'FORMA-'+(pName()||'Plan').replace(/\s+/g,'-')+'.pdf','application/pdf');
 $('imgsave').onclick=()=>PI&&saveBlob(PI,'FORMA-Plan.jpg','image/jpeg');
+$('imgshare').onclick=()=>PI&&saveBlob(PI,'FORMA-Plan.jpg','image/jpeg',true);
 $('pdfopen').onclick=()=>{if(PB)location.href=URL.createObjectURL(PB)};
 $('pdfx').onclick=()=>$('pdfm').classList.remove('on');
 $('pvimg').onclick=e=>e.target.classList.toggle('z');
@@ -693,7 +732,15 @@ $('pvimg').onclick=e=>e.target.classList.toggle('z');
 document.querySelectorAll('.certs img').forEach(i=>i.onclick=()=>{$('lbi').src=i.src;$('lbx').classList.add('on')});
 $('fds').addEventListener('click',e=>{if(e.target===$('fds'))$('fdok').onclick()});
 ['sws','shs','lbx'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target===$(id))$(id).classList.remove('on')}));
-$('swl').onclick=e=>{const b=e.target.closest('.so');if(!b||!SWK)return;$('swall').checked?swapAll(SWK.mi,SWK.ri,+b.dataset.i):applySwap(SWK.d,SWK.mi,SWK.ri,+b.dataset.i,true);$('sws').classList.remove('on')};
+$('swl').onclick=e=>{const b=e.target.closest('.so');if(!b||!SWK)return;const idx=+b.dataset.i;
+ if(SWM==='food'){const[n,fb]=swapFood(PLAN[SWK.d][SWK.mi].rows[SWK.ri][0],idx);toast(M('تم تبديل الصنف في '+n+' وجبة ✓'+(fb?' (في '+fb+' منها وُضع بديل يناسب نوع الوجبة)':''),'Aliment remplacé dans '+n+' repas ✓'+(fb?' (dont '+fb+' avec un équivalent adapté au repas)':''),'Food replaced in '+n+' meals ✓'+(fb?' ('+fb+' got a meal-appropriate substitute)':'')))}else if(SWM==='meal')swapAll(SWK.mi,SWK.ri,idx);else applySwap(SWK.d,SWK.mi,SWK.ri,idx,true);
+ $('sws').classList.remove('on')};
+$('swm').onclick=e=>{const b=e.target.closest('button');if(!b||!SWK)return;SWM=b.dataset.m;fillSw()};
+$('swex').onclick=()=>{if(!SWK)return;const x=PLAN[SWK.d][SWK.mi].rows[SWK.ri][0];
+ if(!confirm(M('حذف هذا الصنف نهائيًا من برنامجك؟ سيُستبدل تلقائيًا بأصناف أخرى من نفس الفئة، ويمكنك إرجاعه من «اختر أكلك المفضل».','Retirer définitivement cet aliment de votre programme ? Il sera remplacé automatiquement par d\'autres de la même catégorie, et vous pourrez le remettre via « Choisissez vos aliments préférés ».','Remove this food from your plan for good? It will be replaced automatically by others from the same group, and you can bring it back from \u201cChoose your favorite foods\u201d.')))return;
+ const ex=[...exSet()];if(!ex.includes(x.i))ex.push(x.i);localStorage.setItem('lf_ex',JSON.stringify(ex));
+ const sw=gsw();Object.keys(sw.k).forEach(k=>{if(FD[sw.k[k]]===x)delete sw.k[k]});localStorage.setItem('lf_sw',JSON.stringify(sw));
+ $('sws').classList.remove('on');fdCount();makePlan();renderPlan();toast(M('تم حذف '+x.n+' من برنامجك ✓','Retiré de votre programme : '+x.n+' ✓','Removed from your plan: '+x.n+' ✓'))};
 /* قائمة المشتريات */
 function shopData(){const m=new Map();PLAN.forEach(day=>day.forEach(ml=>{if(ml.open)return;ml.rows.forEach(([x,g])=>m.set(x,(m.get(x)||0)+g))}));
  return [['P','🍗 البروتين'],['C','🍚 الكربوهيدرات'],['F','🥜 الدهون'],['V','🥗 الخضر والفواكه']].map(([r,t])=>[t,[...m].filter(([x])=>x.r===r).map(([x,g])=>({x,txt:x.u?Math.round(g/x.u)+' '+x.ul:(g*(x.w||1)>=1000?(g*(x.w||1)/1000).toFixed(1)+' كغ':Math.max(10,Math.round(g*(x.w||1)/10)*10)+' غ')})).sort((a,b)=>a.x.n.localeCompare(b.x.n,'ar'))])}
@@ -730,7 +777,8 @@ function wRenderLog(){const l=gw();wChart(l);
   else{if(Math.abs(r)>.4){ap=r>0?-150:150;msg+='وزنك يتحرك: أقترح '+(r>0?'خفض':'رفع')+' 150 سعرة.'}else msg+='وزنك ثابت ✅'}}}
  const cur=+localStorage.getItem('lf_adj')||0;if(cur)msg+=' (تعديل مطبَّق حاليًا: '+(cur>0?'+':'')+cur+' سعرة)';
  $('wtr').textContent=msg;const b=$('wapply');b.classList.toggle('hide',!ap);b.dataset.a=ap;b.textContent='طبّق '+(ap>0?'+':'')+ap+' سعرة على هدفي'}
-$('wadd').onclick=()=>{const v=+$('wtin').value;if(!(v>=30&&v<=300)){$('wtr').textContent='أدخل وزنًا صحيحًا بين 30 و300 كغ.';return}const l=gw().filter(x=>dayK(x.t)!==dayK(Date.now()));l.push({t:Date.now(),w:v});l.sort((a,b)=>a.t-b.t);localStorage.setItem('lf_w',JSON.stringify(l));$('wtin').value='';const d=gdr();delete d.wtin;localStorage.setItem(DR,JSON.stringify(d));wRenderLog();hap(15)};
+$('wadd').onclick=()=>{const v=+$('wtin').value;if(!(v>=30&&v<=300)){$('wtr').textContent='أدخل وزنًا صحيحًا بين 30 و300 كغ.';return}
+ {const L=gw().filter(x=>dayK(x.t)!==dayK(Date.now())),pv=L[L.length-1];if(pv&&Math.abs(v-pv.w)>=5&&!confirm(M('آخر وزن سجّلته '+pv.w+' كغ والآن '+v+' كغ (فرق '+(v-pv.w>0?'+':'')+(v-pv.w).toFixed(1)+' كغ). هل القيمة صحيحة؟','Dernier poids enregistré : '+pv.w+' kg, maintenant '+v+' kg (écart '+(v-pv.w>0?'+':'')+(v-pv.w).toFixed(1)+' kg). La valeur est-elle correcte ?','Last logged weight: '+pv.w+' kg, now '+v+' kg (difference '+(v-pv.w>0?'+':'')+(v-pv.w).toFixed(1)+' kg). Is this correct?')))return}const l=gw().filter(x=>dayK(x.t)!==dayK(Date.now()));l.push({t:Date.now(),w:v});l.sort((a,b)=>a.t-b.t);localStorage.setItem('lf_w',JSON.stringify(l));$('wtin').value='';const d=gdr();delete d.wtin;localStorage.setItem(DR,JSON.stringify(d));wRenderLog();hap(15)};
 $('wlist').onclick=e=>{const b=e.target.closest('button');if(!b)return;localStorage.setItem('lf_w',JSON.stringify(gw().filter(x=>x.t!==+b.dataset.t)));wRenderLog()};
 $('wapply').onclick=()=>{const a=+$('wapply').dataset.a,cur=(+localStorage.getItem('lf_adj')||0)+a;localStorage.setItem('lf_adj',cur);wRenderLog();recalcSaved();$('wtr').textContent='تم تعديل هدفك. عُد إلى الحاسبة لترى السعرات الجديدة.'};
 function recalcSaved(){try{const p=JSON.parse(localStorage.getItem('lf_p'));if(!p||!p.sd)return;const ids=['age','wt','ht','bf','act2'],old=ids.map(i=>$(i).value),oS=Object.assign({},S);$('age').value=p.age;$('wt').value=p.w;$('ht').value=p.h;$('bf').value=p.bf;$('act2').value=p.af;S.sex=p.sex;S.goal=p.goal;S.mc=p.mc;calc(p.sd);ids.forEach((i,k)=>$(i).value=old[k]);Object.assign(S,oS)}catch(e){}}
@@ -768,7 +816,7 @@ async function shareCard(nl){try{await Promise.all([document.fonts.load('30px La
   tx(Math.round(v)+' غ',x,1060,58,col[i],FH);tx(n,x,1102,30,'#8fb09b',FB)});
  const l=gw(),GL={cut:'تنشيف',keep:'تثبيت الوزن',bulk:'بناء نظيف'}[S.goal];let ln='هدفي: '+GL;if(l.length>1){const d=l[l.length-1].w-l[0].w;ln+='  ·  تقدّمي: '+(d>0?'+':'')+d.toFixed(1)+' كغ'}
  tx(ln,W/2,1200,44,'#f2fff6',FB);tx('احسب خطتك الغذائية مع FORMA',W/2,1275,32,'#39ff6e',FB);return cv}
-$('shareb').onclick=async()=>{if(!T||!LAST)return;const b=$('shareb'),t=b.textContent;b.textContent='…جارٍ التحضير';b.disabled=true;try{let cv=await shareCard(),bl;try{bl=await new Promise((r,j)=>{try{cv.toBlob(r,'image/jpeg',.92)}catch(e){j(e)}})}catch(e){cv=await shareCard(true);bl=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92))}await saveBlob(bl,'FORMA-Result.jpg','image/jpeg')}catch(e){alert('تعذّر إنشاء البطاقة.')}b.textContent=t;b.disabled=false};
+$('shareb').onclick=async()=>{if(!T||!LAST)return;const b=$('shareb'),t=b.textContent;b.textContent='…جارٍ التحضير';b.disabled=true;try{let cv=await shareCard(),bl;try{bl=await new Promise((r,j)=>{try{cv.toBlob(r,'image/jpeg',.92)}catch(e){j(e)}})}catch(e){cv=await shareCard(true);bl=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92))}await saveBlob(bl,'FORMA-Result.jpg','image/jpeg',true)}catch(e){alert('تعذّر إنشاء البطاقة.')}b.textContent=t;b.disabled=false};
 
 /* استرجاع البيانات */
 try{const p=JSON.parse(localStorage.getItem('lf_p'));if(p){S.sex=p.sex;S.goal=p.goal;S.mc=p.mc;$('age').value=p.age;$('wt').value=p.w;$('ht').value=p.h;$('bf').value=p.bf;$('act2').value=p.af;
