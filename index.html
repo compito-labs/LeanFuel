@@ -15,7 +15,7 @@
 :root{--bg:#020604;--gold:#39ff6e;--cream:#b8ffcf;--cu:#00b84a;--tx:#f2fff6;--mu:#8fb09b;--gl:rgba(4,14,9,.66);--ln:rgba(255,255,255,.11)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
-body{font-family:Cairo,Tahoma,"Segoe UI",system-ui,sans-serif;color:var(--tx);min-height:100dvh;overflow-x:hidden}
+body{font-family:Cairo,Tahoma,"Segoe UI",system-ui,sans-serif;color:var(--tx);min-height:100dvh;overflow-x:clip}
 .bgv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:1;transition:opacity .9s;transform:scale(1.03)}
 .bgv.off{opacity:0}
 .veil{position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(0,6,3,.55),rgba(0,6,3,.25) 35%,rgba(0,6,3,.88));transition:.9s}
@@ -235,7 +235,7 @@ label{font-size:.85rem}
 .nm small{white-space:nowrap}
 .it em{min-width:62px;margin-left:4px}
 .fi{width:84px;height:84px;flex:0 0 84px}
-html,body{overflow-x:hidden;max-width:100%}
+html,body{overflow-x:clip;max-width:100%}
 .nm{min-width:0}
 .nm small{display:block;white-space:normal;line-height:1.35}
 .meal{overflow:hidden}
@@ -284,12 +284,26 @@ input.bad{border-color:#ff6b57!important;box-shadow:0 0 0 4px rgba(255,107,87,.1
 /* ثيم زجاجي */
 .card,.meal,.tile,.prog{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.18)!important;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 8px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.2)!important}
 .meal{border-radius:24px;padding:14px 12px}
-.prog{position:sticky;top:8px;z-index:30;border-radius:24px;padding:14px 16px;margin:0 0 14px}
+.prog{border-radius:24px;padding:14px 16px;margin:0}
 .days button{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.18)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:18px;min-width:0}
 .days button b{font-size:.78rem;line-height:1.2}
 .days button small{font-size:.66rem;opacity:.85;line-height:1.2;white-space:nowrap}
 .days button.on{background:linear-gradient(135deg,rgba(184,255,207,.9),rgba(57,255,110,.85))!important;color:#02130a!important}
 .it{background:rgba(255,255,255,.04);border-radius:20px}
+
+/* نافذة التأكيد بالثيم */
+.adl{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .2s}
+.adl.on{opacity:1;pointer-events:auto}
+.adb{width:min(420px,100%);max-height:86dvh;overflow:auto;background:var(--gl);border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:22px 20px;color:var(--tx);box-shadow:0 18px 50px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.2);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);transform:scale(.96);transition:transform .2s}
+.adl.on .adb{transform:scale(1)}
+.adb p{white-space:pre-line;line-height:1.8;margin:0 0 18px;font-size:.95rem}
+.ada{display:flex;gap:10px;justify-content:flex-end}
+.ada button{font:inherit;font-size:.9rem;padding:10px 18px;border-radius:16px;cursor:pointer;border:1px solid var(--ln);background:rgba(0,0,0,.3);color:var(--mu)}
+.ada .ado{background:linear-gradient(135deg,var(--cream),var(--gold));color:#02130a;font-weight:800;border-color:transparent}
+/* شريط الأيام والتقدم يبقى ظاهرًا عند النزول */
+.stk{position:sticky;top:0;z-index:40;margin:0 -18px 8px;padding:10px 18px 8px;background:linear-gradient(rgba(2,6,4,.94),rgba(2,6,4,.8));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+.stk .days{margin:0 0 8px}
+.stk .prog{margin:0}
 </style>
 </head>
 <body>
@@ -383,8 +397,8 @@ var p=v.play();if(p&&p.catch)p.catch(function(){setTimeout(end,1200)});setTimeou
   <h2>خطة الوجبات – 7 أيام</h2>
   <div class="hint" id="openinfo" style="font-size:.9rem;margin:-4px 0 12px"></div>
   <div class="empty" id="empty"><b>🍽</b>احسب خطتك أولًا لتظهر وجباتك هنا.<br><br><button class="btn s" id="tocalc">اذهب إلى الحاسبة</button></div>
-  <div class="days noprint" id="days"></div>
-  <div class="prog noprint"><div class="pt"><span>تتبّع يومك</span><b id="pgt">0 / 0 سعرة</b></div><div class="pb"><i id="pgb"></i></div><div class="hint">المس أي طعام عند تناوله ليُحسب في تقدّمك.</div></div>
+  <div class="stk noprint"><div class="days" id="days"></div>
+  <div class="prog noprint"><div class="pt"><span>تتبّع يومك</span><b id="pgt">0 / 0 سعرة</b></div><div class="pb"><i id="pgb"></i></div><div class="hint">المس أي طعام عند تناوله ليُحسب في تقدّمك.</div></div></div>
   <div id="plan"></div>
   <div class="acts noprint"><button class="btn o" id="shuf">🔀 غيّر الوجبات</button><button class="btn" id="dl">⬇ تحميل PDF</button><button class="btn o" id="fdb2">🍴 أطعمتي المفضلة</button><button class="btn o" id="shop">🛒 قائمة المشتريات</button></div>
   <p class="hint">المس ⇄ بجانب أي طعام لتبديله بمصدر مكافئ في نفس الفئة.</p>
@@ -580,6 +594,7 @@ function fillSw(){const{d,mi,ri}=SWK,ml=PLAN[d][mi],row=ml.rows[ri],x=row[0],E=e
  $('swc').textContent=SWM==='food'?M('سيُبدَّل هذا الصنف في كل وجبة يظهر فيها: '+swOcc(x)+' مرة هذا الأسبوع.','Cet aliment sera remplacé dans chaque repas où il apparaît : '+swOcc(x)+' fois cette semaine.','This food will be replaced in every meal where it appears: '+swOcc(x)+' times this week.'):SWM==='meal'?M('سيُبدَّل هذا الصنف في '+ml.nm+' طوال الأيام السبعة.','Remplacé dans ce repas pendant les 7 jours.','Replaced in this meal for all 7 days.'):M('سيُبدَّل في وجبة اليوم '+(d+1)+' فقط.','Remplacé uniquement dans le repas du jour '+(d+1)+'.','Replaced only in the meal of day '+(d+1)+'.');
  $('swl').innerHTML=L.map(f=>{const g=amtFor(f,row[2],row[1]);return `<button class="so" data-i="${FD.indexOf(f)}"><img class="fi" src="assets/foods/f-${f.i}.jpg" alt=""><div class="nm"><b>${f.n}</b><small>${Math.round(f.k*g/100)} سعرة</small></div><em><b>${f.u?(g/f.u)+' '+f.ul:g+' غ'}</b></em></button>`}).join('')}
 function M(a,f,e){return window.LANG==='fr'?f:window.LANG==='en'?e:a}
+function askM(msg,ok,no){return new Promise(res=>{const o=document.createElement('div');o.className='adl';o.innerHTML='<div class="adb" role="dialog" aria-modal="true"><p></p><div class="ada"><button class="adn"></button><button class="ado"></button></div></div>';o.querySelector('p').textContent=msg;const b=o.querySelector('.ado'),n=o.querySelector('.adn');b.textContent=ok||'OK';n.textContent=no||'';n.style.display=no?'':'none';const fin=v=>{o.classList.remove('on');setTimeout(()=>o.remove(),200);res(v)};b.onclick=()=>fin(true);n.onclick=()=>fin(false);o.onclick=e=>{if(e.target===o)fin(false)};document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('on'))})}
 function toast(m){let t=$('tst');if(!t){t=document.createElement('div');t.id='tst';t.className='tst';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2800)}
 function renderPlan(){
   $('days').innerHTML=PLAN.map((m,i)=>{const dt=new Date(Date.now()+i*864e5).toLocaleDateString('ar-DZ',{weekday:'short',day:'numeric',month:'short'});return `<button class="${i===DAY?'on':''}" data-i="${i}"><b>اليوم ${i+1}${m.some(x=>x.open)?' 🎉':''}</b><small>${dt}</small></button>`}).join('');
@@ -608,17 +623,17 @@ function validateForm(){let first=null;['age','wt','ht','bf'].forEach(id=>{const
 (()=>{const ML={age:2,wt:2,ht:3,bf:1};['age','wt','ht','bf'].forEach(id=>{const el=$(id);el.addEventListener('input',()=>{if(el.value.length>=ML[id]||el.classList.contains('bad'))chkField(id);chkBmi()});el.addEventListener('change',()=>{chkField(id);chkBmi()})});
  $('wtin').addEventListener('input',()=>{const v=nv('wtin'),L=gw().filter(x=>dayK(x.t)!==dayK(Date.now())),pv=L[L.length-1];let m='',l='e';
   if(v!==null&&String(v).length>=2){if(v<30||v>300)m=M('الوزن بين 30 و300 كغ.','Le poids doit être entre 30 et 300 kg.','Weight must be between 30 and 300 kg.');else if(pv&&Math.abs(v-pv.w)>=5){m=M('آخر وزن سجّلته '+pv.w+' كغ، تأكد من القيمة.','Dernier poids enregistré : '+pv.w+' kg, vérifiez la valeur.','Last logged weight: '+pv.w+' kg, check the value.');l='w'}}fh('wtin',m,l)})})();
-function calc(auto){
+async function calc(auto){
   const age=+$('age').value,w=+$('wt').value,h=+$('ht').value,bf=$('bf').value?+$('bf').value:null,af=+$('act2').value,e=$('ferr');
   const bad=validateForm();
   if(bad){e.textContent=M('صحّح الحقل الملوّن بالأحمر ثم أعد المحاولة.','Corrigez le champ en rouge puis réessayez.','Fix the field marked in red and try again.');const el=$(bad);try{el.scrollIntoView({block:'center',behavior:'smooth'});el.focus({preventScroll:true})}catch(_){}hap(40);return}
-  if(typeof auto!=='number'&&chkBmi()&&!confirm(M('مؤشر كتلة الجسم يبدو غير معتاد ('+(w/((h/100)*(h/100))).toFixed(1)+'). هل الوزن '+w+' كغ والطول '+h+' سم صحيحان؟','L\'IMC semble inhabituel ('+(w/((h/100)*(h/100))).toFixed(1)+'). Le poids '+w+' kg et la taille '+h+' cm sont-ils corrects ?','The BMI looks unusual ('+(w/((h/100)*(h/100))).toFixed(1)+'). Are '+w+' kg and '+h+' cm correct?')))return;
+  if(typeof auto!=='number'&&chkBmi()&&!(await askM(M('مؤشر كتلة الجسم يبدو غير معتاد ('+(w/((h/100)*(h/100))).toFixed(1)+'). هل الوزن '+w+' كغ والطول '+h+' سم صحيحان؟','L\'IMC semble inhabituel ('+(w/((h/100)*(h/100))).toFixed(1)+'). Le poids '+w+' kg et la taille '+h+' cm sont-ils corrects ?','The BMI looks unusual ('+(w/((h/100)*(h/100))).toFixed(1)+'). Are '+w+' kg and '+h+' cm correct?'),M('متابعة','Continuer','Continue'),M('تعديل','Modifier','Edit'))))return;
   e.textContent='';
   if(typeof auto!=='number'){const ac=$('act2').options[$('act2').selectedIndex].text,gl={cut:M('تنشيف','Sèche','Cut'),keep:M('تثبيت الوزن','Maintien','Maintain'),bulk:M('بناء نظيف','Prise propre','Lean bulk')}[S.goal],sx=S.sex==='m'?M('ذكر','Homme','Male'):M('أنثى','Femme','Female');
    const msg=M('راجع بياناتك قبل الحساب:\n\nالجنس: '+sx+'\nالعمر: '+age+' سنة\nالوزن: '+w+' كغ\nالطول: '+h+' سم'+(bf!==null?'\nنسبة الدهون: '+bf+' %':'')+'\nالنشاط: '+ac+'\nالهدف: '+gl+'\nعدد الوجبات: '+S.mc+'\n\n⚠️ كل حساب يُخصم من حصتك الشهرية ولا يُسترجع. هل البيانات صحيحة؟',
     'Vérifiez vos données :\n\nSexe : '+sx+'\nÂge : '+age+' ans\nPoids : '+w+' kg\nTaille : '+h+' cm'+(bf!==null?'\nMasse grasse : '+bf+' %':'')+'\nActivité : '+ac+'\nObjectif : '+gl+'\nRepas : '+S.mc+'\n\n⚠️ Chaque calcul consomme votre quota mensuel et n\'est pas remboursé. Les données sont-elles correctes ?',
     'Check your details:\n\nSex: '+sx+'\nAge: '+age+'\nWeight: '+w+' kg\nHeight: '+h+' cm'+(bf!==null?'\nBody fat: '+bf+' %':'')+'\nActivity: '+ac+'\nGoal: '+gl+'\nMeals: '+S.mc+'\n\n⚠️ Each calculation uses one of your monthly calculations and cannot be undone. Are these details correct?');
-   if(!confirm(msg)){hap&&hap(10);return}}
+   if(!(await askM(msg,M('متابعة','Continuer','Continue'),M('تعديل','Modifier','Edit')))){hap&&hap(10);return}}
   if(typeof auto!=='number'){const q=quota();if(q){const cn=SRVQ?Math.max(SRVQ.n,q.c.n):q.c.n;if(cn>=q.lim){e.textContent='استعملت حساباتك لهذا الشهر ('+q.lim+' من '+q.lim+'). يتجدد في '+new Date(q.next).toLocaleDateString((LANG==='ar'?'ar-DZ':LANG))+(q.lim===1?'. للمزيد رقِّ إلى اشتراك 3 أشهر (حسابان شهريًا) أو اشتراك سنة (غير محدود).':'. للمزيد رقِّ إلى اشتراك سنة (حسابات غير محدودة).');return}q.c.n=cn+1;localStorage.setItem('lf_calc',JSON.stringify(q.c));if(SRVQ){SRVQ.n=cn;srvInc(SRVQ)}qhint()}}
   const lbm=bf!==null?w*(1-bf/100):null;
   const bmr=lbm!==null?370+21.6*lbm:10*w+6.25*h-5*age+(S.sex==='m'?5:-161);
@@ -648,12 +663,12 @@ $('fdok').onclick=()=>{const ex=[...$('fdl').querySelectorAll('.fc:not(.on)')].m
  if(FDGO){FDGO=false;FDCH=false;$('go').onclick();return}
  if(FDCH&&PLAN.length){localStorage.removeItem('lf_sw');makePlan();renderPlan()}FDCH=false};
 $('fdb').onclick=$('fdb2').onclick=openFd;fdCount();
-$('go').onclick=async()=>{if(localStorage.getItem('lf_ex')===null){FDGO=true;openFd();return}SRVQ=await srvCount();calc();SRVQ=null;syncName()};
+$('go').onclick=async()=>{if(localStorage.getItem('lf_ex')===null){FDGO=true;openFd();return}SRVQ=await srvCount();await calc();SRVQ=null;syncName()};
 $('shuf').onclick=()=>{seed=Math.floor(Math.random()*1e5);makePlan();renderPlan()};
 $('dl').onclick=openReport;
 /* تثبيت التطبيق */
 let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
-$('inst').onclick=$('inst2').onclick=async()=>{if(dp){dp.prompt();dp=null}else alert('لتثبيت التطبيق: من قائمة المتصفح (⋮ أو زر المشاركة) اختر «إضافة إلى الشاشة الرئيسية».')};
+$('inst').onclick=$('inst2').onclick=async()=>{if(dp){dp.prompt();dp=null}else toast('لتثبيت التطبيق: من قائمة المتصفح (⋮ أو زر المشاركة) اختر «إضافة إلى الشاشة الرئيسية».')};
 
 const ME={'الفطور':'🌅','الغداء':'☀️','وجبة خفيفة':'🍎','عصرونية':'🥜','العشاء':'🌙'};
 function ring(a){const C=2*Math.PI*54;let o=0;['bp','bc','bf2'].forEach((id,i)=>{const L=Math.max(0,a[i]*C-5),el=$(id);el.style.strokeDasharray=L+' '+(C-L);el.style.strokeDashoffset=-o;o+=a[i]*C})}
@@ -732,7 +747,7 @@ function pdfFromJpeg(by,w,h){const en=new TextEncoder(),parts=[],xr=[];let off=0
  push(x+'trailer\n<</Size 6/Root 1 0 R/Info<<>>>>\nstartxref\n'+xo+'\n%%EOF');return new Blob(parts,{type:'application/pdf'})}
 let PB=null,PI=null;
 async function openReport(){if(!T||!PLAN.length||!LAST)return;const b=$('dl'),t=b.textContent;b.textContent='…جارٍ إعداد الملف';b.disabled=true;
- try{let cv=await report();try{PI=await new Promise((r,j)=>{try{cv.toBlob(r,'image/jpeg',.93)}catch(e){j(e)}})}catch(e){cv=await report(true);PI=await new Promise(r=>cv.toBlob(r,'image/jpeg',.93))}PB=pdfFromJpeg(new Uint8Array(await PI.arrayBuffer()),cv.width,cv.height);$('pvimg').src=URL.createObjectURL(PI);$('pvimg').classList.remove('z');$('pdfm').classList.add('on')}catch(e){alert('تعذّر إنشاء الملف، أعد المحاولة.')}
+ try{let cv=await report();try{PI=await new Promise((r,j)=>{try{cv.toBlob(r,'image/jpeg',.93)}catch(e){j(e)}})}catch(e){cv=await report(true);PI=await new Promise(r=>cv.toBlob(r,'image/jpeg',.93))}PB=pdfFromJpeg(new Uint8Array(await PI.arrayBuffer()),cv.width,cv.height);$('pvimg').src=URL.createObjectURL(PI);$('pvimg').classList.remove('z');$('pdfm').classList.add('on')}catch(e){toast('تعذّر إنشاء الملف، أعد المحاولة.')}
  b.textContent=t;b.disabled=false}
 const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 /* share=false: حفظ فعلي على الجهاز (على iOS قائمة المشاركة هي الطريق الوحيد للحفظ في الصور) · share=true: مشاركة */
@@ -761,8 +776,8 @@ $('swl').onclick=e=>{const b=e.target.closest('.so');if(!b||!SWK)return;const id
  if(SWM==='food'){const[n,fb]=swapFood(PLAN[SWK.d][SWK.mi].rows[SWK.ri][0],idx);toast(M('تم تبديل الصنف في '+n+' وجبة ✓'+(fb?' (في '+fb+' منها وُضع بديل يناسب نوع الوجبة)':''),'Aliment remplacé dans '+n+' repas ✓'+(fb?' (dont '+fb+' avec un équivalent adapté au repas)':''),'Food replaced in '+n+' meals ✓'+(fb?' ('+fb+' got a meal-appropriate substitute)':'')))}else if(SWM==='meal')swapAll(SWK.mi,SWK.ri,idx);else applySwap(SWK.d,SWK.mi,SWK.ri,idx,true);
  $('sws').classList.remove('on')};
 $('swm').onclick=e=>{const b=e.target.closest('button');if(!b||!SWK)return;SWM=b.dataset.m;fillSw()};
-$('swex').onclick=()=>{if(!SWK)return;const x=PLAN[SWK.d][SWK.mi].rows[SWK.ri][0];
- if(!confirm(M('حذف هذا الصنف نهائيًا من برنامجك؟ سيُستبدل تلقائيًا بأصناف أخرى من نفس الفئة، ويمكنك إرجاعه من «اختر أكلك المفضل».','Retirer définitivement cet aliment de votre programme ? Il sera remplacé automatiquement par d\'autres de la même catégorie, et vous pourrez le remettre via « Choisissez vos aliments préférés ».','Remove this food from your plan for good? It will be replaced automatically by others from the same group, and you can bring it back from \u201cChoose your favorite foods\u201d.')))return;
+$('swex').onclick=async()=>{if(!SWK)return;const x=PLAN[SWK.d][SWK.mi].rows[SWK.ri][0];
+ if(!(await askM(M('حذف هذا الصنف نهائيًا من برنامجك؟ سيُستبدل تلقائيًا بأصناف أخرى من نفس الفئة، ويمكنك إرجاعه من «اختر أكلك المفضل».','Retirer définitivement cet aliment de votre programme ? Il sera remplacé automatiquement par d\'autres de la même catégorie, et vous pourrez le remettre via « Choisissez vos aliments préférés ».','Remove this food from your plan for good? It will be replaced automatically by others from the same group, and you can bring it back from \u201cChoose your favorite foods\u201d.'),M('حذف','Supprimer','Delete'),M('إلغاء','Annuler','Cancel'))))return;
  const ex=[...exSet()];if(!ex.includes(x.i))ex.push(x.i);localStorage.setItem('lf_ex',JSON.stringify(ex));
  const sw=gsw();Object.keys(sw.k).forEach(k=>{if(FD[sw.k[k]]===x)delete sw.k[k]});localStorage.setItem('lf_sw',JSON.stringify(sw));
  $('sws').classList.remove('on');fdCount();makePlan();renderPlan();toast(M('تم حذف '+x.n+' من برنامجك ✓','Retiré de votre programme : '+x.n+' ✓','Removed from your plan: '+x.n+' ✓'))};
@@ -784,7 +799,7 @@ $('shcopy').onclick=async()=>{try{await navigator.clipboard.writeText(shopText()
 /* ===== الدفعة 3: حفظ تلقائي، تقدّم الوزن، الماء، التذكيرات، بطاقة المشاركة ===== */
 const DR='lf_draft',gdr=()=>{try{return JSON.parse(localStorage.getItem(DR))||{}}catch(e){return{}}};
 ['input','change'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(!t.id||!/^(age|wt|ht|bf|act2|code|wtin|fn|ln)$/.test(t.id))return;const d=gdr();d[t.id]=t.value;localStorage.setItem(DR,JSON.stringify(d))}));
-$('out').onclick=()=>{if(!confirm('تسجيل الخروج؟ يبقى كودك مرتبطًا بجهازك ويمكنك الدخول به من جديد.'))return;const a=getAct();if(a){pst('lf_lastcode',a.code);$('code').value=a.code}localStorage.removeItem('lf_act');document.cookie='lf_act=;max-age=0;path=/';show();scrollTo(0,0)};
+$('out').onclick=async()=>{if(!(await askM('تسجيل الخروج؟ يبقى كودك مرتبطًا بجهازك ويمكنك الدخول به من جديد.',M('تسجيل الخروج','Se déconnecter','Log out'),M('إلغاء','Annuler','Cancel'))))return;const a=getAct();if(a){pst('lf_lastcode',a.code);$('code').value=a.code}localStorage.removeItem('lf_act');document.cookie='lf_act=;max-age=0;path=/';show();scrollTo(0,0)};
 const gw=()=>{try{return JSON.parse(localStorage.getItem('lf_w'))||[]}catch(e){return[]}};
 const dayK=t=>new Date(t).toISOString().slice(0,10);
 function wChart(l){if(l.length<2){$('wch').innerHTML='<div class="hint" style="text-align:center">سجّل وزنك مرتين على الأقل لتظهر المنحنى.</div>';return}
@@ -802,8 +817,8 @@ function wRenderLog(){const l=gw();wChart(l);
   else{if(Math.abs(r)>.4){ap=r>0?-150:150;msg+='وزنك يتحرك: أقترح '+(r>0?'خفض':'رفع')+' 150 سعرة.'}else msg+='وزنك ثابت ✅'}}}
  const cur=+localStorage.getItem('lf_adj')||0;if(cur)msg+=' (تعديل مطبَّق حاليًا: '+(cur>0?'+':'')+cur+' سعرة)';
  $('wtr').textContent=msg;const b=$('wapply');b.classList.toggle('hide',!ap);b.dataset.a=ap;b.textContent='طبّق '+(ap>0?'+':'')+ap+' سعرة على هدفي'}
-$('wadd').onclick=()=>{const v=+$('wtin').value;if(!(v>=30&&v<=300)){$('wtr').textContent='أدخل وزنًا صحيحًا بين 30 و300 كغ.';return}
- {const L=gw().filter(x=>dayK(x.t)!==dayK(Date.now())),pv=L[L.length-1];if(pv&&Math.abs(v-pv.w)>=5&&!confirm(M('آخر وزن سجّلته '+pv.w+' كغ والآن '+v+' كغ (فرق '+(v-pv.w>0?'+':'')+(v-pv.w).toFixed(1)+' كغ). هل القيمة صحيحة؟','Dernier poids enregistré : '+pv.w+' kg, maintenant '+v+' kg (écart '+(v-pv.w>0?'+':'')+(v-pv.w).toFixed(1)+' kg). La valeur est-elle correcte ?','Last logged weight: '+pv.w+' kg, now '+v+' kg (difference '+(v-pv.w>0?'+':'')+(v-pv.w).toFixed(1)+' kg). Is this correct?')))return}const l=gw().filter(x=>dayK(x.t)!==dayK(Date.now()));l.push({t:Date.now(),w:v});l.sort((a,b)=>a.t-b.t);localStorage.setItem('lf_w',JSON.stringify(l));$('wtin').value='';const d=gdr();delete d.wtin;localStorage.setItem(DR,JSON.stringify(d));wRenderLog();hap(15)};
+$('wadd').onclick=async()=>{const v=+$('wtin').value;if(!(v>=30&&v<=300)){$('wtr').textContent='أدخل وزنًا صحيحًا بين 30 و300 كغ.';return}
+ {const L=gw().filter(x=>dayK(x.t)!==dayK(Date.now())),pv=L[L.length-1];if(pv&&Math.abs(v-pv.w)>=5&&!(await askM(M('آخر وزن سجّلته '+pv.w+' كغ والآن '+v+' كغ (فرق '+(v-pv.w>0?'+':'')+(v-pv.w).toFixed(1)+' كغ). هل القيمة صحيحة؟','Dernier poids enregistré : '+pv.w+' kg, maintenant '+v+' kg (écart '+(v-pv.w>0?'+':'')+(v-pv.w).toFixed(1)+' kg). La valeur est-elle correcte ?','Last logged weight: '+pv.w+' kg, now '+v+' kg (difference '+(v-pv.w>0?'+':'')+(v-pv.w).toFixed(1)+' kg). Is this correct?'),M('نعم، صحيحة','Oui, correcte','Yes, correct'),M('تعديل','Modifier','Edit'))))return}const l=gw().filter(x=>dayK(x.t)!==dayK(Date.now()));l.push({t:Date.now(),w:v});l.sort((a,b)=>a.t-b.t);localStorage.setItem('lf_w',JSON.stringify(l));$('wtin').value='';const d=gdr();delete d.wtin;localStorage.setItem(DR,JSON.stringify(d));wRenderLog();hap(15)};
 $('wlist').onclick=e=>{const b=e.target.closest('button');if(!b)return;localStorage.setItem('lf_w',JSON.stringify(gw().filter(x=>x.t!==+b.dataset.t)));wRenderLog()};
 $('wapply').onclick=()=>{const a=+$('wapply').dataset.a,cur=(+localStorage.getItem('lf_adj')||0)+a;localStorage.setItem('lf_adj',cur);wRenderLog();recalcSaved();$('wtr').textContent='تم تعديل هدفك. عُد إلى الحاسبة لترى السعرات الجديدة.'};
 function recalcSaved(){try{const p=JSON.parse(localStorage.getItem('lf_p'));if(!p||!p.sd)return;const ids=['age','wt','ht','bf','act2'],old=ids.map(i=>$(i).value),oS=Object.assign({},S);$('age').value=p.age;$('wt').value=p.w;$('ht').value=p.h;$('bf').value=p.bf;$('act2').value=p.af;S.sex=p.sex;S.goal=p.goal;S.mc=p.mc;calc(p.sd);ids.forEach((i,k)=>$(i).value=old[k]);Object.assign(S,oS)}catch(e){}}
@@ -816,7 +831,7 @@ $('wp').onclick=()=>wSet(gW().n+1);$('wm').onclick=()=>wSet(gW().n-1);
 /* التذكيرات */
 const RD=['08:00','13:00','16:30','20:00'],gR=()=>{try{return JSON.parse(localStorage.getItem('lf_rem'))||{}}catch(e){return{}}},sR=r=>localStorage.setItem('lf_rem',JSON.stringify(r));
 function rRender(){const r=gR();$('ron').checked=!!r.on;$('rwt').checked=!!r.water;$('rtimes').innerHTML=(r.t||RD).map((v,i)=>`<input type="time" data-i="${i}" value="${v}">`).join('')}
-async function rPerm(){if(!('Notification' in window)){alert('متصفحك لا يدعم التنبيهات.');return false}if(Notification.permission==='default')await Notification.requestPermission();if(Notification.permission!=='granted'){alert('فعّل إذن الإشعارات للتطبيق من إعدادات الهاتف.');return false}return true}
+async function rPerm(){if(!('Notification' in window)){toast('متصفحك لا يدعم التنبيهات.');return false}if(Notification.permission==='default')await Notification.requestPermission();if(Notification.permission!=='granted'){toast('فعّل إذن الإشعارات للتطبيق من إعدادات الهاتف.');return false}return true}
 ['ron','rwt'].forEach(id=>$(id).onchange=async()=>{const r=gR();if($(id).checked&&!(await rPerm())){$(id).checked=false;return}r[id==='ron'?'on':'water']=$(id).checked;sR(r)});
 $('rtimes').oninput=e=>{const r=gR();r.t=r.t||RD.slice();r.t[+e.target.dataset.i]=e.target.value;sR(r)};
 const am=(t,m)=>{const[h,n]=t.split(':').map(Number),x=h*60+n+m;return String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
@@ -841,7 +856,7 @@ async function shareCard(nl){try{await Promise.all([document.fonts.load('30px La
   tx(Math.round(v)+' غ',x,1060,58,col[i],FH);tx(n,x,1102,30,'#8fb09b',FB)});
  const l=gw(),GL={cut:'تنشيف',keep:'تثبيت الوزن',bulk:'بناء نظيف'}[S.goal];let ln='هدفي: '+GL;if(l.length>1){const d=l[l.length-1].w-l[0].w;ln+='  ·  تقدّمي: '+(d>0?'+':'')+d.toFixed(1)+' كغ'}
  tx(ln,W/2,1200,44,'#f2fff6',FB);tx('احسب خطتك الغذائية مع FORMA',W/2,1275,32,'#39ff6e',FB);return cv}
-$('shareb').onclick=async()=>{if(!T||!LAST)return;const b=$('shareb'),t=b.textContent;b.textContent='…جارٍ التحضير';b.disabled=true;try{let cv=await shareCard(),bl;try{bl=await new Promise((r,j)=>{try{cv.toBlob(r,'image/jpeg',.92)}catch(e){j(e)}})}catch(e){cv=await shareCard(true);bl=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92))}await saveBlob(bl,'FORMA-Result.jpg','image/jpeg',true)}catch(e){alert('تعذّر إنشاء البطاقة.')}b.textContent=t;b.disabled=false};
+$('shareb').onclick=async()=>{if(!T||!LAST)return;const b=$('shareb'),t=b.textContent;b.textContent='…جارٍ التحضير';b.disabled=true;try{let cv=await shareCard(),bl;try{bl=await new Promise((r,j)=>{try{cv.toBlob(r,'image/jpeg',.92)}catch(e){j(e)}})}catch(e){cv=await shareCard(true);bl=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92))}await saveBlob(bl,'FORMA-Result.jpg','image/jpeg',true)}catch(e){toast('تعذّر إنشاء البطاقة.')}b.textContent=t;b.disabled=false};
 
 /* استرجاع البيانات */
 try{const p=JSON.parse(localStorage.getItem('lf_p'));if(p){S.sex=p.sex;S.goal=p.goal;S.mc=p.mc;$('age').value=p.age;$('wt').value=p.w;$('ht').value=p.h;$('bf').value=p.bf;$('act2').value=p.af;
