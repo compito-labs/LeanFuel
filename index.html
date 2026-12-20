@@ -362,7 +362,6 @@ setTimeout(end,14000)})();</script>
 <video id="v1" class="bgv" src="assets/video/bg.mp4" poster="assets/img/bg.jpg" autoplay muted loop playsinline preload="auto"></video>
 <video id="v2" class="bgv off" src="assets/video/bgb.mp4" poster="assets/img/bg.jpg" muted loop playsinline preload="metadata"></video>
 <div class="veil"></div>
-<audio id="bgm" src="assets/audio/bg-music.mp3" loop preload="auto"></audio>
 <button id="mbtn" type="button" aria-label="الموسيقى"></button>
 
 <section id="lock" class="hide">
@@ -741,14 +740,21 @@ function bgUnlock(){bgNow()}
 ['pointerdown','touchstart','click','keydown'].forEach(ev=>addEventListener(ev,bgUnlock,{once:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)bgNow()});
 addEventListener('pageshow',bgNow);
-/* موسيقى الخلفية: تبدأ مع المقدمة وتستمر في التطبيق، مع زر تشغيل/إطفاء */
-const BM=$('bgm'),MB=$('mbtn');BM.volume=0.2;
+/* موسيقى الخلفية عبر Web Audio: لا تظهر بطاقة التحكم في إشعارات Chrome مثل عنصر <audio> */
+const MB=$('mbtn');
 let MON=localStorage.getItem('lf_music')!=='off';
-const SP='<path d="M11 5 6 9H2v6h4l5 4V5z"/>',WV='<path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>',XX='<path d="M22 9l-6 6M16 9l6 6"/>';
-function musicSync(){MB.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+SP+(MON?WV:XX)+'</svg>';MB.classList.toggle('off',!MON);MB.setAttribute('aria-pressed',MON?'true':'false');if(MON){BM.play().catch(()=>{})}else BM.pause()}
+let AC=null,BUF=null,SRC=null,LOADING=null;
+function musicCtx(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==='suspended')AC.resume().catch(()=>{});return AC}
+function musicPlay(){if(!MON)return;const ctx=musicCtx();if(!ctx||SRC)return;
+ const go=()=>{if(!MON||SRC||!BUF)return;SRC=ctx.createBufferSource();SRC.buffer=BUF;SRC.loop=true;const g=ctx.createGain();g.gain.value=0.2;SRC.connect(g).connect(ctx.destination);SRC.start(0)};
+ if(BUF){go();return}
+ LOADING=LOADING||fetch('assets/audio/bg-music.mp3').then(r=>r.arrayBuffer()).then(ab=>ctx.decodeAudioData(ab)).then(b=>{BUF=b;go()}).catch(()=>{});
+}
+function musicStop(){if(SRC){try{SRC.stop()}catch(e){}SRC.disconnect();SRC=null}}
+function musicSync(){MB.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/>'+(MON?'<path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>':'<path d="M22 9l-6 6M16 9l6 6"/>')+'</svg>';MB.classList.toggle('off',!MON);MB.setAttribute('aria-pressed',MON?'true':'false');if(MON)musicPlay();else musicStop()}
 MB.onclick=()=>{MON=!MON;localStorage.setItem('lf_music',MON?'on':'off');musicSync()};
-['pointerdown','touchstart','click','keydown'].forEach(ev=>addEventListener(ev,()=>{if(MON)BM.play().catch(()=>{})},{once:true,passive:true}));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&MON)BM.play().catch(()=>{})});
+['pointerdown','touchstart','click','keydown'].forEach(ev=>addEventListener(ev,()=>{if(MON)musicPlay()},{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&MON)musicPlay()});
 musicSync();
 
 addEventListener('load',()=>setTimeout(bgNow,300));
