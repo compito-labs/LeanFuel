@@ -46,7 +46,7 @@ select option{background:#06150d}
 .err{color:#ff9d8a;font-size:.84rem;margin-top:10px;min-height:1.2em}
 .hide{display:none!important}
 /* lock */
-#lock{min-height:100dvh;display:flex;flex-direction:column;justify-content:space-between;padding-top:max(env(safe-area-inset-top),28px);padding-bottom:max(env(safe-area-inset-bottom),18px)}
+#lock{min-height:100dvh;display:flex;flex-direction:column;justify-content:space-between;padding-top:max(env(safe-area-inset-top),40px);padding-bottom:calc(210px + env(safe-area-inset-bottom))}
 .brand{text-align:center}
 .brand img{width:92px;height:92px;border-radius:26px;box-shadow:0 12px 36px #000a,0 0 0 1px rgba(57,255,110,.35),0 0 50px rgba(57,255,110,.18)}
 .brand h1{font-size:2rem;font-weight:800;margin-top:12px;letter-spacing:.02em;background:linear-gradient(90deg,var(--cream),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -175,7 +175,7 @@ label{font-size:.85rem}
 
 #lock{display:block!important;min-height:0;padding:0}
 #lock.hide{display:none!important}
-.ins{position:fixed;top:max(env(safe-area-inset-top),12px);left:14px;z-index:45;font:inherit;font-size:.78rem;padding:6px 13px;border-radius:16px;background:rgba(0,0,0,.55);border:1px solid var(--ln);color:var(--gold);cursor:pointer;backdrop-filter:blur(8px)}
+.ins{position:fixed;top:max(env(safe-area-inset-top),44px);left:14px;z-index:45;font:inherit;font-size:.78rem;padding:6px 13px;border-radius:16px;background:rgba(0,0,0,.55);border:1px solid var(--ln);color:var(--gold);cursor:pointer;backdrop-filter:blur(8px)}
 .hero2{min-height:92dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 22px 90px}
 .lg0{width:104px;height:104px;border-radius:30px;box-shadow:0 14px 40px #000a,0 0 0 1px rgba(57,255,110,.45),0 0 60px rgba(57,255,110,.28);animation:gw 3.5s ease-in-out infinite alternate}
 .hero2 h1{font-family:Lalezar,Changa,sans-serif;font-weight:400;font-size:3.4rem;margin-top:14px;background:linear-gradient(90deg,var(--cream),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;animation:up .9s both}
@@ -269,7 +269,7 @@ img{decoding:async}
 .shgr .sh span{flex:1;min-width:0;line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .shgr .sh em{font-style:normal;color:var(--gold);font-family:Lalezar,sans-serif;white-space:nowrap;font-size:.78rem}
 .sh.ok span{text-decoration:line-through}#shl.hb .sh.ok{display:none}
-.lng{width:auto!important;min-width:0;flex:none;position:fixed;top:max(env(safe-area-inset-top),12px);right:14px;z-index:46;font:inherit;font-size:.78rem;padding:5px 8px;border-radius:14px;background:rgba(4,14,9,.93);border:1px solid var(--ln);color:var(--gold)}
+.lng{width:auto!important;min-width:0;flex:none;position:fixed;top:max(env(safe-area-inset-top),44px);right:14px;z-index:46;font:inherit;font-size:.78rem;padding:5px 8px;border-radius:14px;background:rgba(4,14,9,.93);border:1px solid var(--ln);color:var(--gold)}
 .top .lng{position:static;margin-inline-start:auto;margin-inline-end:8px}
 html[dir=ltr] .so,html[dir=ltr] .sh{text-align:left}
 #intro{position:fixed;inset:0;z-index:9999;background:#020202;display:flex;align-items:center;justify-content:center;transition:opacity .6s ease,visibility .6s}
@@ -728,10 +728,14 @@ const V1=$('v1'),V2=$('v2');
 [V1,V2].forEach(x=>{x.muted=true;x.defaultMuted=true;x.playsInline=true;x.setAttribute('webkit-playsinline','')});
 function vid(inn){V1.classList.toggle('off',inn);V2.classList.toggle('off',!inn);const a=inn?V2:V1,b=inn?V1:V2;a.play().catch(()=>{});setTimeout(()=>{if(document.body.classList.contains('in')===inn)b.pause()},900)}
 /* إذا منع المتصفح تشغيل الخلفية تلقائيًا (وضع توفير الطاقة في iPhone مثلًا) تُشغَّل عند أول لمسة */
-function bgUnlock(){(document.body.classList.contains('in')?V2:V1).play().catch(()=>{})}
-['pointerdown','touchstart','click'].forEach(ev=>addEventListener(ev,bgUnlock,{once:true,passive:true}));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)(document.body.classList.contains('in')?V2:V1).play().catch(()=>{})});
-
+/* تشغيل مضمون للخلفية: يعيد المحاولة إذا رفض المتصفح (التطبيق المثبّت / توفير البيانات / توفير الطاقة) */
+function kick(v){if(!v)return;v.muted=true;v.setAttribute('muted','');const p=v.play();if(p&&p.catch)p.catch(()=>{setTimeout(()=>{if(v.paused){v.load();v.play().catch(()=>{})}},600)})}
+function bgNow(){kick(document.body.classList.contains('in')?V2:V1)}
+function bgUnlock(){bgNow()}
+['pointerdown','touchstart','click','keydown'].forEach(ev=>addEventListener(ev,bgUnlock,{once:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)bgNow()});
+addEventListener('pageshow',bgNow);
+addEventListener('load',()=>setTimeout(bgNow,300));
 
 let LAST=null;
 const hap=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
