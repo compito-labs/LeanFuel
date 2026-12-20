@@ -10,6 +10,45 @@
 #mbtn:active{transform:scale(.92)}
 #mbtn.off{color:var(--mu);border-color:rgba(255,255,255,.16);box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
 #mbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* قائمة الأطعمة المفضلة – بطاقات كبيرة */
+.fcs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:6px}
+.fcs .fc{position:relative;flex-direction:column;align-items:stretch;gap:0;padding:0;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);font-size:.86rem;text-align:right;transition:transform .15s,border-color .2s,opacity .2s}
+.fcs .fc:active{transform:scale(.97)}
+.fcs .fc img{width:100%;height:112px;border-radius:0;object-fit:cover;display:block}
+.fcs .fc span{display:block;padding:9px 10px 11px;line-height:1.4;font-weight:700;color:#f2fff6}
+.fcs .fc::after{content:"✕";position:absolute;top:8px;left:8px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;background:rgba(0,0,0,.55);color:#8fb09b;border:1px solid rgba(255,255,255,.2)}
+.fcs .fc.on{opacity:1;border-color:rgba(57,255,110,.7);box-shadow:0 0 18px rgba(57,255,110,.18)}
+.fcs .fc.on::after{content:"✓";background:linear-gradient(135deg,#b8ffcf,#39ff6e);color:#02130a;border-color:transparent}
+.fcs .fc:not(.on){opacity:.55}
+.fg{font-size:1.05rem;margin:14px 0 8px}
+/* المكملات الاختيارية */
+.supp{margin-top:14px}
+.supp summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-family:Lalezar,sans-serif;font-size:1.1rem;color:#b8ffcf}
+.supp summary::-webkit-details-marker{display:none}
+.supp summary::after{content:"＋";font-size:1.2rem;color:#39ff6e}
+.supp[open] summary::after{content:"−"}
+.sp-note{font-size:.8rem;line-height:1.7;color:#f5d97a;background:rgba(245,217,122,.08);border:1px solid rgba(245,217,122,.3);border-radius:14px;padding:10px 12px;margin:10px 0}
+.sp-list{display:grid;gap:10px}
+.sp-it{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;padding:10px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.sp-it .sp-im{width:72px;height:72px;border-radius:14px;background:rgba(255,255,255,.92);display:grid;place-items:center;overflow:hidden;font-size:2rem}
+.sp-it .sp-im img{width:100%;height:100%;object-fit:contain}
+.sp-it b{display:block;font-size:.95rem;color:#f2fff6}
+.sp-t{display:inline-block;margin-top:4px;font-size:.72rem;padding:2px 9px;border-radius:12px;background:rgba(57,255,110,.14);color:#b8ffcf;border:1px solid rgba(57,255,110,.3)}
+.sp-it p{margin:4px 0 0;font-size:.8rem;line-height:1.6;color:var(--mu)}
+.sp-it .sp-w{color:#ffb3b3}
+/* عرض المكملات الاحترافي */
+.sx-h{font-family:Lalezar,sans-serif;font-size:1.15rem;color:#b8ffcf;margin:16px 0 4px}
+.sx-s{font-size:.8rem;line-height:1.7;color:var(--mu);margin:0 0 10px}
+.sx-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sx-c{border-radius:20px;overflow:hidden;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 26px rgba(0,0,0,.35);display:flex;flex-direction:column}
+.sx-im{aspect-ratio:1/1;background:#0b0f0c;overflow:hidden}
+.sx-im img{width:100%;height:100%;object-fit:cover;display:block}
+.sx-b{padding:10px 11px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.sx-b h4{margin:0;font-size:.86rem;line-height:1.45;color:#f2fff6}
+.sx-t{align-self:flex-start;font-size:.7rem;padding:2px 9px;border-radius:12px;background:rgba(57,255,110,.14);color:#b8ffcf;border:1px solid rgba(57,255,110,.3)}
+.sx-b p{margin:0;font-size:.76rem;line-height:1.6;color:var(--mu)}
+.sx-w{color:#f5d97a!important}
+@media (max-width:360px){.sx-g{grid-template-columns:1fr}}
 </style>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -370,8 +409,8 @@ setTimeout(end,14000)})();</script>
   <img class="lg0" src="assets/icons/icon-512.png" alt="FORMA">
   <h1>FORMA</h1>
   <div class="soc"><a href="https://www.facebook.com/share/1FbENeHzzt/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.88v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.08 24 18.09 24 12.07z"/></svg></a><a href="https://vm.tiktok.com/ZS9aQu8kvcN7v-1TZVb/" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a class="wa" href="https://wa.me/213652798765?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20FORMA" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1.5a10.5 10.5 0 0 0-9 15.9L1.6 22.4l5.1-1.3A10.5 10.5 0 1 0 12 1.5zm0 2a8.5 8.5 0 0 1 0 17c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.5 8.5 0 0 1 12 3.5zM8.6 7.4c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.5 3.9 2.2.9 2.7.7 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3l-1.9-.9c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5z"/></svg></a></div>
-  <p class="tg">وقود العضلات · تغذية ذكية بلا دهون</p>
-  <p class="tg2">برنامجك الغذائي الشخصي بأطعمة جزائرية بسيطة، مبني على العلم ومن إعداد مدرّب معتمد.</p>
+  <p class="tg">وقود العضلات · تغذية ذكية بدون حرمان</p>
+  <p class="tg2">برنامجك الغذائي الشخصي بأطعمة جزائرية بسيطة، مبني على العلم ومن إعداد مدرّب معتمد دوليًا ذي خبرة تزيد على 8 سنوات في المجال الرياضي.</p>
   <div class="chips"><span>ISSA</span><span>IFBB</span><span>7 أيام</span><span>سعرات دقيقة</span></div>
   <div class="dn">اسحب للأسفل ⌄</div>
 </div>
@@ -457,6 +496,7 @@ setTimeout(end,14000)})();</script>
 <section class="pg" id="pgp">
  <div class="gl card"><h2>📊 ملخص اليوم</h2><div id="ring" class="ring"></div><div class="hint" style="text-align:center" id="xtra"></div></div>
  <div class="gl card"><h2>📅 ملخص الأسبوع</h2><div id="wk"></div></div>
+<details class="gl card supp" id="suppbox"><summary>💊 المكملات الاختيارية</summary><div class="sp-note">هذه المكملات اختيارية ولا تدخل في حساب السعرات. استشر طبيبك أو صيدلانيك قبل البدء، خاصة إذا كنت حاملًا أو تتناول أدوية أو تعاني من مرض مزمن.</div><div class="sp-list" id="supp"></div></details>
  <div class="gl card"><h2>⚖️ وزني وتقدّمي</h2>
   <div class="row"><div><label>وزنك اليوم (كغ)</label><input id="wtin" type="number" inputmode="decimal" placeholder="75.5"><div class="fh" id="h-wtin"></div></div><div style="display:flex;align-items:flex-end"><button class="btn" id="wadd">سجّل</button></div></div>
   <div class="row"><div><label>محيط الخصر (سم) – اختياري</label><input id="wai" type="number" inputmode="decimal" placeholder="85"></div></div>
@@ -757,6 +797,30 @@ MB.onclick=()=>{MON=!MON;localStorage.setItem('lf_music',MON?'on':'off');musicSy
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&MON)musicPlay()});
 musicSync();
 
+/* المكملات الاختيارية: تُعرض للتوضيح فقط ولا تُحسب في السعرات */
+const SUPP_PH=[
+ {i:"vitc",n:"فيتامين C (مسحوق)",t:"صباحًا",d:"يساعد على زيادة النشاط وتقوية المناعة ودعم البشرة."},
+ {i:"collagen",n:"الكولاجين",t:"صباحًا أو مساءً",d:"يدعم البشرة والأظافر والشعر."},
+ {i:"multi",n:"متعدد الفيتامينات (بيوفيت)",t:"يوميًا",d:"يكمّل الفيتامينات والمعادن التي قد لا تكفيها التغذية وحدها."},
+ {i:"berberine",n:"البربرين",t:"صباحًا على الريق",d:"يساعد على تحسين مقاومة الأنسولين.",w:"تحذير: استشر طبيبك إذا كنت مصابًا بالسكري أو تتناول أدوية له، أو كنت حاملًا."},
+ {i:"magnesium",n:"المغنيزيوم مع B1 وB2 وB6",t:"بعد العشاء",d:"يساعد على الاسترخاء."},
+ {i:"zinc",n:"الزنك 20 ملغ",t:"صباحًا مع الطعام",d:"يُؤخذ مع الطعام لتجنّب الغثيان."},
+ {i:"melatonin",n:"الميلاتونين",t:"قبل النوم",d:"يساعد على تحسين جودة النوم.",w:"تحذير: لا يُؤخذ دون استشارة طبية أثناء الحمل أو مع الأدوية."},
+ {i:"mg-d3",n:"المغنيزيوم + فيتامين D3",t:"يوميًا",d:"يُستعمل لدعم العضلات بعد الجهد."}
+];
+const SUPP_SH=[
+ {i:"gold-whey",n:"Gold Standard 100% Whey",k:"بروتين مصل اللبن",d:"يكمّل البروتين اليومي، ويُستعمل بعد التمرين أو كوجبة خفيفة."},
+ {i:"trec-whey",n:"Trec Whey Protein Concentrate",k:"بروتين مركّز",d:"بروتين مركّز بنكهة الشوكولاتة، بدون سكر مضاف."},
+ {i:"fitpro",n:"F&H Fit-Pro",k:"زبادي عالي البروتين",d:"زبادي بنسبة بروتين عالية وبدون سكر، يُؤكل كوجبة خفيفة."},
+ {i:"f-bar",n:"F&H Sport Whey Protein Bar",k:"بار بروتين",d:"بار بروتين سريع للوجبات الخفيفة، خالٍ من الغلوتين."},
+ {i:"f-creme",n:"F&H Crème Dessert Protéinée",k:"حلوى بروتين",d:"حلوى بروتين بالشوكولاتة، منخفضة السكر."}
+];
+function suppCard(s,tag){return `<article class="sx-c"><div class="sx-im"><img src="assets/supp/${s.i}.jpg" alt="${s.n}" loading="lazy" onerror="this.remove()"></div><div class="sx-b"><h4>${s.n}</h4><span class="sx-t">${tag}</span><p>${s.d}</p>${s.w?`<p class="sx-w">${s.w}</p>`:""}</div></article>`}
+function suppRender(){$("supp").innerHTML=
+ `<h3 class="sx-h">💊 من الصيدلية</h3><p class="sx-s">مكملات تُباع في الصيدلية، تؤخذ لغرض محدد وبعد استشارة الصيدلاني أو الطبيب.</p><div class="sx-g">`+SUPP_PH.map(s=>suppCard(s,s.t)).join("")+`</div>`+
+ `<h3 class="sx-h">🏪 من المتاجر الغذائية ومحلات المكملات</h3><p class="sx-s">مكملات بروتين تكمّل بروتينك اليومي، ولا تغني عن الوجبات الأساسية.</p><div class="sx-g">`+SUPP_SH.map(s=>suppCard(s,s.k)).join("")+`</div>`}
+suppRender();
+
 addEventListener('load',()=>setTimeout(bgNow,300));
 
 let LAST=null;
@@ -807,7 +871,7 @@ async function report(nl){
  c.fillStyle='#39ff6e';c.fillRect(0,168,W,6);
  const lg=nl?null:await gimg('assets/icons/icon-192.png');if(lg){c.save();rr(W-48-104,32,104,104,26);c.clip();c.drawImage(lg,W-48-104,32,104,104);c.restore()}
  tx('برنامجي الغذائي',W-48-104-24,88,66,'#39ff6e',FH);
- tx('FORMA · خطة 7 أيام للحفاظ على الكتلة العضلية بلا دهون',W-48-104-24,134,27,'#8fb09b',FB);
+ tx('FORMA · خطة 7 أيام للحفاظ على الكتلة العضلية بدون حرمان',W-48-104-24,134,27,'#8fb09b',FB);
  const GL={cut:'تنشيف',keep:'تثبيت الوزن',bulk:'بناء نظيف'}[LAST.goal];
  const NM=pName();if(NM)tx(NM,48,62,40,'#ffffff',FH,'left',560);tx(new Date().toLocaleDateString((LANG==='ar'?'ar-DZ':LANG)),48,NM?104:78,NM?24:28,'#b8ffcf',FB,'left');tx('الهدف: '+GL,48,NM?146:122,30,'#39ff6e',FH,'left');
  // stat cards
