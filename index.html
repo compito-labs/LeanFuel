@@ -2,10 +2,19 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>FORMA – وقود العضلات</title>
 <script src="js/i18n.js"></script>
 <meta name="theme-color" content="#020604">
+<style>html,body{background:#020604}</style>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-startup-image" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3)" href="assets/splash/splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3)" href="assets/splash/splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3)" href="assets/splash/splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3)" href="assets/splash/splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3)" href="assets/splash/splash-1320x2868.png">
+
 <script>try{["lf_dev","lf_act","lf_start"].forEach(k=>{if(!localStorage.getItem(k)){const m=document.cookie.match(new RegExp("(?:^|; )"+k+"=([^;]*)"));if(m)localStorage.setItem(k,decodeURIComponent(m[1]))}})}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icons/icon-192.png">
@@ -330,15 +339,24 @@ input.bad{border-color:#ff6b57!important;box-shadow:0 0 0 4px rgba(255,107,87,.1
 .qr .nm small{display:block;opacity:.75}
 .qf{background:none;border:0;font-size:1.2rem;cursor:pointer}
 .qa{padding:6px 12px;border-radius:12px;border:0;background:#39ff6e;color:#052;font-weight:700;cursor:pointer}
+.it .fi{width:104px;height:104px;flex:0 0 104px}
+.so .fi{width:78px;height:78px;flex:0 0 78px}
+.fc img{width:48px;height:48px}
+.qr .fi{width:66px;height:66px;flex:0 0 66px}
+/* no pinch/double-tap zoom */
+html,body,*{touch-action:manipulation}
 </style>
 </head>
 <body>
-<div id="intro"><video id="introv" src="assets/video/intro.mp4" poster="assets/img/intro-poster.jpg" muted playsinline autoplay preload="auto"></video></div>
+<div id="intro"><video id="introv" src="assets/video/intro.mp4" poster="assets/img/intro-poster.jpg" muted playsinline webkit-playsinline preload="auto"></video></div>
 <script>(function(){var d=document.getElementById('intro'),v=document.getElementById('introv'),k=0;
 function end(){if(k)return;k=1;d.classList.add('out');setTimeout(function(){d.remove()},700)}
 try{if(sessionStorage.getItem('lf_intro')){d.remove();return}sessionStorage.setItem('lf_intro','1')}catch(e){}
+v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('webkit-playsinline','');
+function go(){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+v.addEventListener('canplay',go);v.addEventListener('loadeddata',go);go();
 v.addEventListener('ended',function(){setTimeout(end,250)});v.addEventListener('error',end);d.addEventListener('click',end);
-var p=v.play();if(p&&p.catch)p.catch(function(){setTimeout(end,1200)});setTimeout(end,7000)})();</script>
+setTimeout(function(){if(v.paused||v.currentTime===0)end()},1800);setTimeout(end,10000)})();</script>
 <video id="v1" class="bgv" src="assets/video/bg.mp4" poster="assets/img/bg.jpg" autoplay muted loop playsinline preload="auto"></video>
 <video id="v2" class="bgv off" src="assets/video/bgb.mp4" poster="assets/img/bg.jpg" muted loop playsinline preload="metadata"></video>
 <div class="veil"></div>
@@ -368,7 +386,7 @@ var p=v.play();if(p&&p.catch)p.catch(function(){setTimeout(end,1200)});setTimeou
    <div class="tile rv"><img src="assets/foods/f-dates.jpg" alt=""><b>وجبة مفتوحة كل 15 يومًا</b><p>لتبقى ملتزمًا طويلًا دون حرمان.</p></div>
   </div>
  </section>
- <section class="rv"><h2>نتائج حقيقية</h2><div class="car" id="car"><div class="ci"><img src="assets/img/r1.jpg" alt="" loading="lazy"><span>قبل ← بعد</span></div><div class="ci"><img src="assets/img/r2.jpg" alt="" loading="lazy"><span>قبل ← بعد</span></div><div class="ci"><img src="assets/img/r3.jpg" alt="" loading="lazy"><span>قبل ← بعد</span></div><div class="ci"><img src="assets/img/r4.jpg" alt="" loading="lazy"><span>قبل ← بعد</span></div><div class="ci"><img src="assets/img/r5.jpg" alt="" loading="lazy"><span>قبل ← بعد</span></div><div class="ci"><img src="assets/img/phys.jpg" alt="" loading="lazy"><span>نتيجة أحد المتدرّبين</span></div><div class="ci"><img src="assets/img/chat.jpg" alt="" loading="lazy"><span>رسالة من أحد المتدرّبين</span></div><div class="ci"><img src="assets/img/sem.jpg" alt="" loading="lazy"><span>من ندواتنا</span></div></div><div class="dots" id="dots"></div></section>
+ <section class="rv"><h2>نتائج حقيقية</h2><div class="car" id="car"><div class="ci"><img src="assets/img/r1.jpg" alt="" loading="lazy"><span>قبل ← بعد</span></div><div class="ci"><img src="assets/img/r2.jpg" alt="" loading="lazy"><span>قبل ← بعد</span></div><div class="ci"><img src="assets/img/r3.jpg" alt="" loading="lazy"><span>قبل ← بعد</span></div><div class="ci"><img src="assets/img/r4.jpg" alt="" loading="lazy"><span>قبل ← بعد</span></div><div class="ci"><img src="assets/img/r5.jpg" alt="" loading="lazy"><span>قبل ← بعد</span></div><div class="ci"><img src="assets/img/coach.jpg" alt="" loading="lazy"><span>صورة المدرب</span></div><div class="ci"><img src="assets/img/chat.jpg" alt="" loading="lazy"><span>رسالة من أحد المتدرّبين</span></div><div class="ci"><img src="assets/img/sem.jpg" alt="" loading="lazy"><span>من ندواتنا</span></div></div><div class="dots" id="dots"></div></section>
  <section class="rv"><h2>شهاداتنا</h2><div class="certs"><img src="assets/img/cert1.jpg" alt="ISSA Certified Personal Trainer"><img src="assets/img/cert2.jpg" alt="ISSA Nutritionist"><img src="assets/img/cert3.jpg" alt="IFBB Personal Fitness Trainer"></div><p class="hint" style="text-align:center">المس الشهادة لتكبيرها</p></section>
  <section class="gl card rv" style="text-align:center"><h2 style="justify-content:center">جاهز للبدء؟</h2><p id="wal" class="hide"></p><p class="hint" style="font-size:.95rem">أدخل كود الاشتراك في الشريط بالأسفل لتفعيل تطبيقك. كل كود يعمل مرة واحدة وعلى حساب واحد فقط. تواصل مع المدرّب للحصول على كودك.</p></section>
 </div>
@@ -899,7 +917,8 @@ async function rPerm(){if(!('Notification' in window)){toast('متصفحك لا 
 ['ron','rwt'].forEach(id=>$(id).onchange=async()=>{const r=gR();if($(id).checked&&!(await rPerm())){$(id).checked=false;return}r[id==='ron'?'on':'water']=$(id).checked;sR(r)});
 $('rtimes').oninput=e=>{const r=gR();r.t=r.t||RD.slice();r.t[+e.target.dataset.i]=e.target.value;sR(r)};
 const am=(t,m)=>{const[h,n]=t.split(':').map(Number),x=h*60+n+m;return String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
-function notify(t,b){navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(g=>g?g.showNotification(t,{body:b,icon:'assets/icons/icon-192.png',badge:'assets/icons/icon-192.png',tag:t}):new Notification(t,{body:b})).catch(()=>{})}
+function pop(t,b){const o=document.createElement('div');o.className='adl';o.innerHTML='<div class="adb" role="dialog" aria-modal="true"><h3 style="margin:0 0 8px;font-family:Lalezar,Changa,Tahoma,sans-serif"></h3><p style="margin:0 0 16px;line-height:1.8"></p><div class="ada"><button class="ado">تم</button></div></div>';o.querySelector('h3').textContent=t;o.querySelector('p').textContent=b;const c=()=>{o.classList.remove('on');setTimeout(()=>o.remove(),200)};o.querySelector('.ado').onclick=c;o.onclick=e=>{if(e.target===o)c()};document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));hap&&hap([30,60,30])}
+function notify(t,b){pop(t,b);navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(g=>g?g.showNotification(t,{body:b,icon:'assets/icons/icon-192.png',badge:'assets/icons/icon-192.png',tag:t}):new Notification(t,{body:b})).catch(()=>{})}
 function remCheck(){const r=gR();if(!(r.on||r.water)||!('Notification' in window)||Notification.permission!=='granted')return;const n=new Date(),hm=n.toTimeString().slice(0,5),day=dayK(n.getTime());r.f=r.f||{};
  const fire=(k,t,b)=>{if(r.f[k]===day)return;r.f[k]=day;sR(r);notify(t,b)};
  if(r.on)(r.t||RD).forEach((t,i)=>{if(hm>=t&&hm<=am(t,10)&&t<=am(t,10))fire('m'+i,'🍽 وقت وجبتك','حان موعد وجبتك. افتح FORMA لترى ما تأكله.')});
