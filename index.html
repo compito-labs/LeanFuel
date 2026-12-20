@@ -49,6 +49,34 @@
 .sx-b p{margin:0;font-size:.76rem;line-height:1.6;color:var(--mu)}
 .sx-w{color:#f5d97a!important}
 @media (max-width:360px){.sx-g{grid-template-columns:1fr}}
+.sx-ck{margin-top:auto;padding:9px 10px;border-radius:14px;border:1px solid rgba(57,255,110,.4);background:rgba(57,255,110,.1);color:#b8ffcf;font:inherit;font-weight:700;font-size:.8rem;cursor:pointer;transition:transform .15s}
+.sx-ck:active{transform:scale(.97)}
+.sx-ck.on{background:linear-gradient(135deg,#b8ffcf,#39ff6e);color:#02130a;border-color:transparent}
+.sx-cnt{font-size:.8rem;color:#b8ffcf;opacity:.9;font-family:Changa,Cairo,sans-serif}
+.supp summary{gap:8px}
+/* إصلاح قائمة أضف طعامًا */
+.qr{display:grid;grid-template-columns:66px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.qr .fi{width:66px;height:66px;border-radius:16px;object-fit:cover;flex:0 0 66px;display:block;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.qr .nm{min-width:0;text-align:right}
+.qr .nm b{display:block;font-size:.9rem;line-height:1.4;color:#f2fff6;overflow:hidden;text-overflow:ellipsis}
+.qr .nm small{display:block;margin-top:3px;font-size:.74rem;color:var(--mu);line-height:1.5}
+.qr .qf{width:34px;height:34px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);font-size:1rem;color:#f5d97a;display:grid;place-items:center;padding:0}
+.qr .qa{width:40px;height:40px;border-radius:14px;font-size:1.3rem;line-height:1;display:grid;place-items:center;padding:0;background:linear-gradient(135deg,#b8ffcf,#39ff6e);color:#02130a;box-shadow:0 6px 16px rgba(57,255,110,.25)}
+.qr .qa:active{transform:scale(.92)}
+/* ترويسة التطبيق: منظمة ومتناسقة */
+.top{flex-wrap:wrap;gap:10px 12px;padding:max(env(safe-area-inset-top),14px) 0 8px}
+.top .who{flex:1;min-width:0;gap:10px}
+.top .who img{width:44px;height:44px;border-radius:14px;border:1px solid rgba(57,255,110,.3);flex:0 0 44px}
+.top .who div{min-width:0}
+.top .who small{font-size:.72rem;opacity:.85}
+.top .who b{display:block;font-size:1.2rem;line-height:1.2}
+.top .pill{white-space:nowrap;margin:0;font-size:.74rem;padding:7px 12px;line-height:1;display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.07);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.top .lng{height:34px;padding:0 10px;border-radius:12px;font-size:.74rem;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:var(--tx);margin:0}
+.top .soc{order:3;width:100%;justify-content:center;margin:0;gap:10px}
+.top .soc a{width:38px;height:38px;border-radius:13px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.top .soc svg{width:17px;height:17px}
+.top #sub{order:1}
+.top .lng{order:2}
 </style>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -372,15 +400,14 @@ input.bad{border-color:#ff6b57!important;box-shadow:0 0 0 4px rgba(255,107,87,.1
 .cb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:inherit;text-decoration:none;font-weight:700;font-size:.9rem}
 .cb.wa{border-color:rgba(57,255,110,.5)}
 .soc{display:flex;gap:12px;justify-content:center;margin:14px 0}.soc a{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;text-decoration:none}.soc svg{width:26px;height:26px;fill:currentColor}.soc a.wa svg{fill:#25d366}.top .soc{margin:0;gap:6px}.top .soc a{width:34px;height:34px;border-radius:11px}.top .soc svg{width:16px;height:16px}
-.qr{display:grid;grid-template-columns:44px 1fr auto auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
-.qr .fi{width:44px;height:44px;border-radius:10px;object-fit:cover}
-.qr .nm small{display:block;opacity:.75}
+.qr{display:grid;grid-template-columns:66px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.qr .fi{width:66px;height:66px;flex:0 0 66px;border-radius:14px;object-fit:cover}
+.qr .nm{min-width:0;text-align:right}.qr .nm b{display:block;line-height:1.35;font-size:.95rem}.qr .nm small{display:block;opacity:.75;margin-top:3px;font-size:.78rem;white-space:nowrap}
 .qf{background:none;border:0;font-size:1.2rem;cursor:pointer}
 .qa{padding:6px 12px;border-radius:12px;border:0;background:#39ff6e;color:#052;font-weight:700;cursor:pointer}
 .it .fi{width:104px;height:104px;flex:0 0 104px}
 .so .fi{width:78px;height:78px;flex:0 0 78px}
 .fc img{width:48px;height:48px}
-.qr .fi{width:66px;height:66px;flex:0 0 66px}
 /* no pinch/double-tap zoom */
 html,body,*{touch-action:manipulation}
 </style>
@@ -496,7 +523,7 @@ setTimeout(end,14000)})();</script>
 <section class="pg" id="pgp">
  <div class="gl card"><h2>📊 ملخص اليوم</h2><div id="ring" class="ring"></div><div class="hint" style="text-align:center" id="xtra"></div></div>
  <div class="gl card"><h2>📅 ملخص الأسبوع</h2><div id="wk"></div></div>
-<details class="gl card supp" id="suppbox"><summary>💊 المكملات الاختيارية</summary><div class="sp-note">هذه المكملات اختيارية ولا تدخل في حساب السعرات. استشر طبيبك أو صيدلانيك قبل البدء، خاصة إذا كنت حاملًا أو تتناول أدوية أو تعاني من مرض مزمن.</div><div class="sp-list" id="supp"></div></details>
+<details class="gl card supp" id="suppbox"><summary><span>💊 المكملات الاختيارية</span><span id="suppc" class="sx-cnt"></span></summary><div class="sp-note">هذه المكملات اختيارية ولا تدخل في حساب السعرات. استشر طبيبك أو صيدلانيك قبل البدء، خاصة إذا كنت حاملًا أو تتناول أدوية أو تعاني من مرض مزمن.</div><div class="sp-list" id="supp"></div></details>
  <div class="gl card"><h2>⚖️ وزني وتقدّمي</h2>
   <div class="row"><div><label>وزنك اليوم (كغ)</label><input id="wtin" type="number" inputmode="decimal" placeholder="75.5"><div class="fh" id="h-wtin"></div></div><div style="display:flex;align-items:flex-end"><button class="btn" id="wadd">سجّل</button></div></div>
   <div class="row"><div><label>محيط الخصر (سم) – اختياري</label><input id="wai" type="number" inputmode="decimal" placeholder="85"></div></div>
@@ -530,7 +557,7 @@ setTimeout(end,14000)})();</script>
 </main>
 
 <div class="sheet" id="sws"><div class="sp"><h2 id="swt">بدّل المصدر</h2><div class="swm" id="swm"><button data-m="food" class="on">كل ظهور لهذا الصنف</button><button data-m="meal">هذه الوجبة كل الأيام</button><button data-m="one">هذه فقط</button></div><div class="swc" id="swc"></div><button class="swx" id="swex">🚫 لا آكل هذا الصنف، احذفه من برنامجي</button><div id="swl"></div></div></div>
-<div class="sheet" id="qas"><div class="sp"><h2>➕ أضف طعامًا خارج الخطة</h2><p class="hint">تُحسب ضمن تقدّم اليوم المختار. المس ☆ لتثبيت الطعام في المفضلة.</p><div id="qal"></div><div class="acts"><button class="btn o" id="qau">↶ تراجع عن آخر إضافة</button><button class="btn" id="qac">إغلاق</button></div></div></div>
+<div class="sheet" id="qas"><div class="sp"><h2>➕ أضف طعامًا خارج الخطة</h2><p class="hint">تُضاف الأطعمة إلى تقدّم اليوم المختار. اضغط + للإضافة، واضغط ☆ لتثبيت الطعام في المفضلة.</p><div id="qal"></div><div class="acts"><button class="btn o" id="qau">↶ تراجع عن آخر إضافة</button><button class="btn" id="qac">إغلاق</button></div></div></div>
 <div class="sheet" id="fds"><div class="sp"><h2>🍴 اختر أكلك المفضل</h2><p class="hint">أزل ما لا يناسبك ولن يدخل في برنامجك. يمكنك تغييره في أي وقت.</p><div id="fdl"></div><button class="btn" id="fdok" style="margin-top:12px;position:sticky;bottom:0">تم</button></div></div>
 <div class="sheet" id="shs"><div class="sp"><h2>🛒 قائمة مشتريات الأسبوع</h2><p class="hint">الكميات للشراء (قبل الطبخ) وتقريبية. المس الصنف عند شرائه.</p><div class="shbar"><b id="shp"></b><label class="sw2"><input type="checkbox" id="shhb"><span>إخفاء ما تم شراؤه</span></label></div><div id="shl"></div><div class="pa" style="margin-top:12px"><button class="btn" id="shsend">📤 إرسال / مشاركة</button><button class="btn o" id="shcopy">📋 نسخ</button></div></div></div>
 <div class="sheet" id="lbx"><img id="lbi" alt=""></div>
@@ -815,11 +842,16 @@ const SUPP_SH=[
  {i:"f-bar",n:"F&H Sport Whey Protein Bar",k:"بار بروتين",d:"بار بروتين سريع للوجبات الخفيفة، خالٍ من الغلوتين."},
  {i:"f-creme",n:"F&H Crème Dessert Protéinée",k:"حلوى بروتين",d:"حلوى بروتين بالشوكولاتة، منخفضة السكر."}
 ];
-function suppCard(s,tag){return `<article class="sx-c"><div class="sx-im"><img src="assets/supp/${s.i}.jpg" alt="${s.n}" loading="lazy" onerror="this.remove()"></div><div class="sx-b"><h4>${s.n}</h4><span class="sx-t">${tag}</span><p>${s.d}</p>${s.w?`<p class="sx-w">${s.w}</p>`:""}</div></article>`}
-function suppRender(){$("supp").innerHTML=
+function suppState(){const today=new Date().toDateString();try{const s=JSON.parse(localStorage.getItem('lf_supp'));if(s&&s.d===today&&Array.isArray(s.ids))return s}catch(e){}return{d:today,ids:[]}}
+function suppToggle(id){const s=suppState(),k=s.ids.indexOf(id);if(k>=0)s.ids.splice(k,1);else s.ids.push(id);localStorage.setItem('lf_supp',JSON.stringify(s));suppRender();hap&&hap(8)}
+function suppCard(s,tag){const on=suppState().ids.includes(s.i);return `<article class="sx-c"><div class="sx-im"><img src="assets/supp/${s.i}.jpg" alt="${s.n}" loading="lazy" onerror="this.remove()"></div><div class="sx-b"><h4>${s.n}</h4><span class="sx-t">${tag}</span><p>${s.d}</p>${s.w?`<p class="sx-w">${s.w}</p>`:""}<button type="button" class="sx-ck${on?' on':''}" onclick="suppToggle('${s.i}')">${on?'✓ تناولته اليوم':'+ تناولته اليوم'}</button></div></article>`}
+function suppRender(){const el=$("supp");if(!el)return;el.innerHTML=
  `<h3 class="sx-h">💊 من الصيدلية</h3><p class="sx-s">مكملات تُباع في الصيدلية، تؤخذ لغرض محدد وبعد استشارة الصيدلاني أو الطبيب.</p><div class="sx-g">`+SUPP_PH.map(s=>suppCard(s,s.t)).join("")+`</div>`+
- `<h3 class="sx-h">🏪 من المتاجر الغذائية ومحلات المكملات</h3><p class="sx-s">مكملات بروتين تكمّل بروتينك اليومي، ولا تغني عن الوجبات الأساسية.</p><div class="sx-g">`+SUPP_SH.map(s=>suppCard(s,s.k)).join("")+`</div>`}
+ `<h3 class="sx-h">🏪 من المتاجر الغذائية ومحلات المكملات</h3><p class="sx-s">مكملات بروتين تكمّل بروتينك اليومي، ولا تغني عن الوجبات الأساسية.</p><div class="sx-g">`+SUPP_SH.map(s=>suppCard(s,s.k)).join("")+`</div>`;
+ const st=suppState(),c=$("suppc");if(c)c.textContent=st.ids.length+' / '+(SUPP_PH.length+SUPP_SH.length)+' اليوم';}
 suppRender();
+const SUPP_VAL={"gold-whey":{k:119,p:24,c:3.1,f:1.3,t:"حصة 32 غ"}};
+const SUPP_Q=[...SUPP_SH,...SUPP_PH].map(s=>{const v=SUPP_VAL[s.i];return {id:s.i,n:s.n,k:v?v.k:0,p:v?v.p:0,c:v?v.c:0,f:v?v.f:0,nv:!v,t:v?v.t:""}});
 
 addEventListener('load',()=>setTimeout(bgNow,300));
 
@@ -854,7 +886,7 @@ function applyCopies(){const c=cpS();Object.keys(c.m).forEach(t=>{const s=c.m[t]
 function cpRender(){const b=$('cpy');if(!b)return;const on=cpS().m[DAY]!==undefined;b.textContent=on?M('↩ إلغاء نسخ الأمس','↩ Annuler la copie','↩ Undo copy'):M('📋 نسخ خطة الأمس','📋 Copier hier','📋 Copy yesterday');b.disabled=DAY===0&&!on}
 function qaRender(){const fav=fvS(),row=f=>{const G=f.u||100;return `<div class="qr"><img class="fi" src="assets/foods/f-${f.i}.jpg" alt="" loading="lazy"><div class="nm"><b>${SHORT(f.n)}</b><small>${Math.round(f.k*G/100)} kcal · ${G} g</small></div><button class="qf" data-i="${f.i}" aria-label="★">${fav.includes(f.i)?'⭐':'☆'}</button><button class="qa" data-i="${f.i}">+</button></div>`},
  sec=(t,arr)=>arr.length?`<div class="fg">${t}</div>`+arr.map(row).join(''):'';
- $('qal').innerHTML=sec(M('⭐ المفضلة','⭐ Favoris','⭐ Favorites'),FD.filter(f=>fav.includes(f.i)))+sec(M('🕘 المستعملة مؤخرًا','🕘 Récents','🕘 Recent'),rcS().map(i=>FD.find(f=>f.i===i)).filter(Boolean))+sec(M('كل الأطعمة','Tous les aliments','All foods'),FD)}
+ $('qal').innerHTML=sec(M('⭐ المفضلة','⭐ Favoris','⭐ Favorites'),FD.filter(f=>fav.includes(f.i)))+sec(M('🕘 المستعملة مؤخرًا','🕘 Récents','🕘 Recent'),rcS().map(i=>FD.find(f=>f.i===i)).filter(Boolean))+sec(M('كل الأطعمة','Tous les aliments','All foods'),FD)+(SUPP_Q.length?`<div class="fg">💊 ${M('المكملات','Compléments','Supplements')}</div>`+SUPP_Q.map(s=>`<div class="qr"><img class="fi" src="assets/supp/${s.id}.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="nm"><b>${s.n}</b><small>${s.nv?M('بدون قيم غذائية – لا تُحسب في السعرات','Sans valeurs nutritionnelles','No nutrition data – not counted'):M('حصة 32 غ · 119 kcal','Portion 32 g · 119 kcal','Serving 32 g · 119 kcal')}</small></div><button class="qa" data-s="${s.id}" aria-label="+">+</button></div>`).join(''):'')}
 $('plan').addEventListener('click',e=>{const sw=e.target.closest('.sw');if(sw){const[d,mi,ri]=sw.dataset.s.split('|').map(Number);openSwap(d,mi,ri);return}const it=e.target.closest('.it');if(!it)return;const d=gd(),k=it.dataset.k,was=dayStat(DAY);if(d.k[k])delete d.k[k];else d.k[k]=1;it.classList.toggle('done',!!d.k[k]);localStorage.setItem('lf_done',JSON.stringify(d));const r=updProg();if(r&&r.tot&&r.eat>=r.tot*.98&&d.k[k]){const b=it.getBoundingClientRect();burst(b.left+b.width/2,b.top);hap([20,40,20])}if(r&&was.tot&&was.eat<was.tot*.98&&r.eat>=r.tot*.98)toast(M('🎉 أحسنت! أنهيت خطة اليوم بالكامل','🎉 Bravo ! Journée complète','🎉 Great job! Day complete!'))});
 /* ===== تقرير PDF من صفحة واحدة ===== */
 const SHORT=n=>LANG!=='ar'?SHN(n):n.replace(/\s*\(.*?\)/g,'').replace(/ (مطبوخة|مطبوخ|قليل الدهن|بلا جلد|أو زيت المائدة|معلبة)/g,'').trim();
@@ -951,6 +983,7 @@ $('qac').onclick=()=>$('qas').classList.remove('on');
 $('qab').onclick=()=>{qaRender();$('qas').classList.add('on')};
 $('qal').onclick=e=>{const fb=e.target.closest('.qf'),ab=e.target.closest('.qa');
  if(fb){const id=fb.dataset.i,f=fvS(),n=f.includes(id)?f.filter(x=>x!==id):[...f,id];localStorage.setItem('lf_fav',JSON.stringify(n));qaRender();return}
+ if(ab&&ab.dataset.s){const s=SUPP_Q.find(x=>x.id===ab.dataset.s);if(!s)return;const x=xaGet();(x.d[DAY]=x.d[DAY]||[]).push({i:'s-'+s.id,n:s.n,k:s.k,p:s.p,c:s.c,f:s.f});xaSet(x);updProg();qaRender();hap(15);toast(M('أُضيف '+s.n+' إلى اليوم '+(DAY+1)+' ✓','Ajouté au jour '+(DAY+1)+' : '+s.n+' ✓','Added to day '+(DAY+1)+': '+s.n+' ✓'));return}
  if(ab){const f=FD.find(x=>x.i===ab.dataset.i);if(!f)return;const G=f.u||100,x=xaGet();(x.d[DAY]=x.d[DAY]||[]).push({i:f.i,n:SHORT(f.n),k:f.k*G/100,p:f.p*G/100,c:f.c*G/100,f:f.f*G/100});xaSet(x);localStorage.setItem('lf_rec',JSON.stringify([f.i,...rcS().filter(i=>i!==f.i)].slice(0,8)));updProg();qaRender();hap(15);toast(M('أُضيف '+SHORT(f.n)+' إلى اليوم '+(DAY+1)+' ✓','Ajouté au jour '+(DAY+1)+' : '+SHORT(f.n)+' ✓','Added to day '+(DAY+1)+': '+SHORT(f.n)+' ✓'))}};
 $('qau').onclick=()=>{const x=xaGet(),a=x.d[DAY];if(!a||!a.length){toast(M('لا توجد إضافات لهذا اليوم.','Aucun ajout pour ce jour.','No extras for this day.'));return}a.pop();if(!a.length)delete x.d[DAY];xaSet(x);updProg();qaRender()};
 $('cpy').onclick=()=>{if(DAY===0){toast(M('لا توجد خطة سابقة لليوم الأول.','Pas de jour précédent pour le premier jour.','No previous day for day 1.'));return}const c=cpS();if(c.m[DAY]!==undefined)delete c.m[DAY];else c.m[DAY]=DAY-1;localStorage.setItem('lf_cp',JSON.stringify(c));makePlan();renderPlan();toast(c.m[DAY]!==undefined?M('نُسخت خطة اليوم السابق ✓','Plan de la veille copié ✓','Yesterday\'s plan copied ✓'):M('أُلغي النسخ','Copie annulée','Copy cancelled'))};
