@@ -350,8 +350,11 @@ try{if(sessionStorage.getItem('lf_intro')){d.remove();return}sessionStorage.setI
 v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('webkit-playsinline','');
 function go(){var p=v.play();if(p&&p.catch)p.catch(function(){})}
 v.addEventListener('canplay',go);v.addEventListener('loadeddata',go);go();
-v.addEventListener('ended',function(){setTimeout(end,250)});v.addEventListener('error',end);d.addEventListener('click',end);
-setTimeout(function(){if(v.paused||v.currentTime===0)end()},1800);setTimeout(end,10000)})();</script>
+v.addEventListener('ended',function(){setTimeout(end,250)});v.addEventListener('error',end);
+/* iPhone: إذا منع المتصفح التشغيل التلقائي، يبدأ الفيديو عند أول لمسة بدل تخطّيه */
+d.addEventListener('click',function(){if(v.paused&&!v.ended){go();return}end()});
+setTimeout(function(){if(v.paused&&v.currentTime===0){var h=document.createElement('p');h.textContent='المس الشاشة لتشغيل المقدمة';h.style.cssText='position:absolute;bottom:14%;left:0;right:0;text-align:center;color:#b8ffcf;font:700 15px Cairo,Tahoma,system-ui;margin:0;pointer-events:none';d.appendChild(h)}},1800);
+setTimeout(end,14000)})();</script>
 <video id="v1" class="bgv" src="assets/video/bg.mp4" poster="assets/img/bg.jpg" autoplay muted loop playsinline preload="auto"></video>
 <video id="v2" class="bgv off" src="assets/video/bgb.mp4" poster="assets/img/bg.jpg" muted loop playsinline preload="metadata"></video>
 <div class="veil"></div>
@@ -722,8 +725,12 @@ function go(n){document.querySelectorAll('.pg').forEach((p,i)=>p.classList.toggl
 document.querySelectorAll('.nav button').forEach((b,i)=>b.onclick=()=>go(i));
 $('tomeals').onclick=()=>go(1);$('tocalc').onclick=()=>go(0);
 const V1=$('v1'),V2=$('v2');
+[V1,V2].forEach(x=>{x.muted=true;x.defaultMuted=true;x.playsInline=true;x.setAttribute('webkit-playsinline','')});
 function vid(inn){V1.classList.toggle('off',inn);V2.classList.toggle('off',!inn);const a=inn?V2:V1,b=inn?V1:V2;a.play().catch(()=>{});setTimeout(()=>{if(document.body.classList.contains('in')===inn)b.pause()},900)}
-addEventListener('pointerdown',()=>{(document.body.classList.contains('in')?V2:V1).play().catch(()=>{})},{once:true});
+/* إذا منع المتصفح تشغيل الخلفية تلقائيًا (وضع توفير الطاقة في iPhone مثلًا) تُشغَّل عند أول لمسة */
+function bgUnlock(){(document.body.classList.contains('in')?V2:V1).play().catch(()=>{})}
+['pointerdown','touchstart','click'].forEach(ev=>addEventListener(ev,bgUnlock,{once:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)(document.body.classList.contains('in')?V2:V1).play().catch(()=>{})});
 
 
 let LAST=null;
