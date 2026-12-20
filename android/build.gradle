@@ -1,1 +1,41 @@
-plugins{id 'com.android.application' version '8.5.2' apply false}
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'app.forma'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'app.forma'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        release {
+            storeFile file('../forma.keystore')
+            storePassword System.getenv('KS_PASS') ?: ''
+            keyAlias 'forma'
+            keyPassword System.getenv('KS_PASS') ?: ''
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.13.1'
+}
