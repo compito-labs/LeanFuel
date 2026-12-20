@@ -353,7 +353,7 @@ v.addEventListener('canplay',go);v.addEventListener('loadeddata',go);go();
 v.addEventListener('ended',function(){setTimeout(end,250)});v.addEventListener('error',end);
 /* iPhone: إذا منع المتصفح التشغيل التلقائي، يبدأ الفيديو عند أول لمسة بدل تخطّيه */
 d.addEventListener('click',function(){if(v.paused&&!v.ended){go();return}end()});
-setTimeout(function(){if(v.paused&&v.currentTime===0){var h=document.createElement('p');h.textContent='المس الشاشة لتشغيل المقدمة';h.style.cssText='position:absolute;bottom:14%;left:0;right:0;text-align:center;color:#b8ffcf;font:700 15px Cairo,Tahoma,system-ui;margin:0;pointer-events:none';d.appendChild(h)}},1800);
+var tr=0;var rt=setInterval(function(){tr++;if(!v.paused||v.ended||tr>12){clearInterval(rt);return}go()},500);
 setTimeout(end,14000)})();</script>
 <video id="v1" class="bgv" src="assets/video/bg.mp4" poster="assets/img/bg.jpg" autoplay muted loop playsinline preload="auto"></video>
 <video id="v2" class="bgv off" src="assets/video/bgb.mp4" poster="assets/img/bg.jpg" muted loop playsinline preload="metadata"></video>
