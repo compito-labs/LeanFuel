@@ -5,4 +5,4 @@ const API_KEY = "AIzaSyDQ7GYBrHH7nYoVQgS5zgiw8VTpEa-x860";
 // بريد حساب المشرف الذي أنشأته في Firebase Authentication
 const ADMIN_EMAIL = "admin@leanfuel.app";
 // رقم واتساب للتجديد والاشتراك بصيغة دولية بلا + (مثال: 213770000000). اتركه فارغًا لإخفاء الزر
-const WA_NUMBER = "";
+const WA_NUMBER = "213652798765";
