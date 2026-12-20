@@ -6,7 +6,8 @@
 <title>FORMA – وقود العضلات</title>
 <script src="js/i18n.js"></script>
 <meta name="theme-color" content="#020604">
-<style>html{background:#020604}</style>
+<style>html{background:#020604}#mbtn{position:fixed;right:12px;bottom:118px;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(4,14,9,.7);color:var(--tx);font-size:1.15rem;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;padding:0}
+</style>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -358,6 +359,8 @@ setTimeout(end,14000)})();</script>
 <video id="v1" class="bgv" src="assets/video/bg.mp4" poster="assets/img/bg.jpg" autoplay muted loop playsinline preload="auto"></video>
 <video id="v2" class="bgv off" src="assets/video/bgb.mp4" poster="assets/img/bg.jpg" muted loop playsinline preload="metadata"></video>
 <div class="veil"></div>
+<audio id="bgm" src="assets/audio/bg-music.mp3" loop preload="auto"></audio>
+<button id="mbtn" type="button" aria-label="الموسيقى">🔊</button>
 
 <section id="lock" class="hide">
 <button class="ins" id="inst2">📲 تثبيت</button>
@@ -735,6 +738,15 @@ function bgUnlock(){bgNow()}
 ['pointerdown','touchstart','click','keydown'].forEach(ev=>addEventListener(ev,bgUnlock,{once:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)bgNow()});
 addEventListener('pageshow',bgNow);
+/* موسيقى الخلفية: تبدأ مع المقدمة وتستمر في التطبيق، مع زر تشغيل/إطفاء */
+const BM=$('bgm'),MB=$('mbtn');BM.volume=0.2;
+let MON=localStorage.getItem('lf_music')!=='off';
+function musicSync(){MB.textContent=MON?'🔊':'🔇';if(MON){BM.play().catch(()=>{})}else BM.pause()}
+MB.onclick=()=>{MON=!MON;localStorage.setItem('lf_music',MON?'on':'off');musicSync()};
+['pointerdown','touchstart','click','keydown'].forEach(ev=>addEventListener(ev,()=>{if(MON)BM.play().catch(()=>{})},{once:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&MON)BM.play().catch(()=>{})});
+musicSync();
+
 addEventListener('load',()=>setTimeout(bgNow,300));
 
 let LAST=null;
