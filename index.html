@@ -6,7 +6,10 @@
 <title>FORMA – وقود العضلات</title>
 <script src="js/i18n.js"></script>
 <meta name="theme-color" content="#020604">
-<style>html{background:#020604}#mbtn{position:fixed;right:12px;bottom:118px;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(4,14,9,.7);color:var(--tx);font-size:1.15rem;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;padding:0}
+<style>html{background:#020604}#mbtn{position:fixed;right:14px;bottom:122px;z-index:60;width:48px;height:48px;border-radius:50%;border:1px solid rgba(57,255,110,.38);background:rgba(255,255,255,.07);color:var(--cream);cursor:pointer;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 18px rgba(57,255,110,.18),inset 0 1px 0 rgba(255,255,255,.18);display:grid;place-items:center;padding:0;transition:transform .2s,box-shadow .2s}
+#mbtn:active{transform:scale(.92)}
+#mbtn.off{color:var(--mu);border-color:rgba(255,255,255,.16);box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+#mbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -360,7 +363,7 @@ setTimeout(end,14000)})();</script>
 <video id="v2" class="bgv off" src="assets/video/bgb.mp4" poster="assets/img/bg.jpg" muted loop playsinline preload="metadata"></video>
 <div class="veil"></div>
 <audio id="bgm" src="assets/audio/bg-music.mp3" loop preload="auto"></audio>
-<button id="mbtn" type="button" aria-label="الموسيقى">🔊</button>
+<button id="mbtn" type="button" aria-label="الموسيقى"></button>
 
 <section id="lock" class="hide">
 <button class="ins" id="inst2">📲 تثبيت</button>
@@ -741,7 +744,8 @@ addEventListener('pageshow',bgNow);
 /* موسيقى الخلفية: تبدأ مع المقدمة وتستمر في التطبيق، مع زر تشغيل/إطفاء */
 const BM=$('bgm'),MB=$('mbtn');BM.volume=0.2;
 let MON=localStorage.getItem('lf_music')!=='off';
-function musicSync(){MB.textContent=MON?'🔊':'🔇';if(MON){BM.play().catch(()=>{})}else BM.pause()}
+const SP='<path d="M11 5 6 9H2v6h4l5 4V5z"/>',WV='<path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>',XX='<path d="M22 9l-6 6M16 9l6 6"/>';
+function musicSync(){MB.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+SP+(MON?WV:XX)+'</svg>';MB.classList.toggle('off',!MON);MB.setAttribute('aria-pressed',MON?'true':'false');if(MON){BM.play().catch(()=>{})}else BM.pause()}
 MB.onclick=()=>{MON=!MON;localStorage.setItem('lf_music',MON?'on':'off');musicSync()};
 ['pointerdown','touchstart','click','keydown'].forEach(ev=>addEventListener(ev,()=>{if(MON)BM.play().catch(()=>{})},{once:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&MON)BM.play().catch(()=>{})});
