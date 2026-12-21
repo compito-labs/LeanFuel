@@ -442,6 +442,7 @@ setTimeout(end,14000)})();</script>
 
 <section id="lock" class="hide">
 <button class="ins" id="inst2">📲 تثبيت</button>
+<button id="mbtn-lock" type="button" aria-label="إطفاء الموسيقى" style="position:fixed;left:14px;top:max(14px,env(safe-area-inset-top));z-index:60;width:48px;height:48px;border-radius:50%;border:1px solid rgba(57,255,110,.38);background:rgba(0,0,0,.45);color:#f2fff6;cursor:pointer;display:grid;place-items:center;padding:0"></button>
 <div class="hero2">
   <img class="lg0" src="assets/icons/icon-512.png" alt="FORMA">
   <h1>FORMA</h1>
@@ -818,7 +819,7 @@ function bgUnlock(){bgNow()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)bgNow()});
 addEventListener('pageshow',bgNow);
 /* موسيقى الخلفية عبر Web Audio: لا تظهر بطاقة التحكم في إشعارات Chrome مثل عنصر <audio> */
-const MB=$('mbtn');
+const MB=$('mbtn'),MBL=$('mbtn-lock');
 let MON=localStorage.getItem('lf_music')!=='off';
 let AC=null,BUF=null,SRC=null,LOADING=null;
 function musicCtx(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==='suspended')AC.resume().catch(()=>{});return AC}
@@ -828,8 +829,10 @@ function musicPlay(){if(!MON)return;const ctx=musicCtx();if(!ctx||SRC)return;
  LOADING=LOADING||fetch('assets/audio/bg-music.mp3').then(r=>r.arrayBuffer()).then(ab=>ctx.decodeAudioData(ab)).then(b=>{BUF=b;go()}).catch(()=>{});
 }
 function musicStop(){if(SRC){try{SRC.stop()}catch(e){}SRC.disconnect();SRC=null}}
-function musicSync(){MB.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/>'+(MON?'<path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>':'<path d="M22 9l-6 6M16 9l6 6"/>')+'</svg>';MB.classList.toggle('off',!MON);MB.setAttribute('aria-pressed',MON?'true':'false');if(MON)musicPlay();else musicStop()}
-MB.onclick=()=>{MON=!MON;localStorage.setItem('lf_music',MON?'on':'off');musicSync()};
+function musicSync(){const icon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/>'+(MON?'<path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>':'<path d="M22 9l-6 6M16 9l6 6"/>')+'</svg>';MB.innerHTML=icon;MB.classList.toggle('off',!MON);MB.setAttribute('aria-pressed',MON?'true':'false');if(MBL){MBL.innerHTML=icon.replace('<svg ','<svg style="width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" ');MBL.style.opacity=MON?'1':'.55';MBL.setAttribute('aria-label',MON?'إطفاء الموسيقى':'تشغيل الموسيقى')}if(MON)musicPlay();else musicStop()}
+const musicToggle=()=>{MON=!MON;localStorage.setItem('lf_music',MON?'on':'off');musicSync()};
+MB.onclick=musicToggle;if(MBL)MBL.onclick=musicToggle;
+//MB.onclick=()=>{MON=!MON;localStorage.setItem('lf_music',MON?'on':'off');musicSync()};
 ['pointerdown','touchstart','click','keydown'].forEach(ev=>addEventListener(ev,()=>{if(MON)musicPlay()},{passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&MON)musicPlay()});
 musicSync();
