@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://hmimi25.github.io/LeanFuel/"><b>🌐 افتح التطبيق</b></a>
+  <a href="https://compito-labs.github.io/LeanFuel/"><b>🌐 افتح التطبيق</b></a> &nbsp;·&nbsp; <a href="https://github.com/compito-labs/LeanFuel/actions/workflows/android.yml"><b>📱 حمّل APK للأندرويد</b></a>
 </p>
 
 ---
@@ -51,7 +51,7 @@
 <p align="center">
   <a href="https://github.com/hmimi25/LeanFuel/releases/latest/download/FORMA.apk"><b>⬇️ تحميل FORMA.apk (أندرويد)</b></a>
   &nbsp;·&nbsp;
-  <a href="https://hmimi25.github.io/LeanFuel/"><b>🍎 فتح التطبيق (آيفون)</b></a>
+  <a href="https://compito-labs.github.io/LeanFuel/"><b>🍎 فتح التطبيق (آيفون)</b></a>
 </p>
 
 ### 🤖 أندرويد — ملف APK
@@ -61,13 +61,13 @@
 3. إن ظهرت رسالة حظر، اضغط **الإعدادات** ثم فعّل **السماح من هذا المصدر** (تثبيت التطبيقات من مصادر غير معروفة).
 4. ارجع واضغط **تثبيت**، ثم افتح **FORMA** من الشاشة الرئيسية.
 
-> **بديل دون ملف:** افتح [الرابط](https://hmimi25.github.io/LeanFuel/) في Chrome ← قائمة ⋮ ← **تثبيت التطبيق**.
+> **بديل دون ملف:** افتح [الرابط](https://compito-labs.github.io/LeanFuel/) في Chrome ← قائمة ⋮ ← **تثبيت التطبيق**.
 
 ### 🍎 آيفون — دون APK
 
 نظام iOS لا يقبل ملفات APK، لذلك يُثبَّت FORMA كتطبيق ويب يعمل مثل التطبيق العادي:
 
-1. افتح **[الرابط](https://hmimi25.github.io/LeanFuel/)** في **Safari** (وليس Chrome).
+1. افتح **[الرابط](https://compito-labs.github.io/LeanFuel/)** في **Safari** (وليس Chrome).
 2. اضغط زر المشاركة ⬆ في الأسفل.
 3. اختر **إضافة إلى الشاشة الرئيسية** ثم **إضافة**.
 
