@@ -574,7 +574,7 @@ setTimeout(end,14000)})();</script>
 </nav>
 </main>
 
-<div class="sheet" id="sws"><div class="sp"><h2 id="swt">بدّل المصدر</h2><div class="swm" id="swm"><button data-m="food" class="on">بدّل في كل الأيام</button><button data-m="meal">بدّل هذه الوجبة دائماً</button><button data-m="one">بدّل هنا فقط</button></div><div class="swc" id="swc"></div><button class="swx" id="swex"> ما ناكلش هذا، احذفه</button><div id="swl"></div></div></div>
+<div class="sheet" id="sws"><div class="sp"><h2 id="swt">بدّل المصدر</h2><div class="swm" id="swm"><button data-m="one" class="on">بدّل هنا فقط</button><button data-m="food">بدّل في كل الأيام</button></div><div class="swc" id="swc"></div><button class="swx" id="swex"> ما ناكلش هذا، احذفه</button><div id="swl"></div></div></div>
 <div class="sheet" id="qas"><div class="sp"><h2>➕ أضف طعامًا خارج الخطة</h2><p class="hint">تُضاف الأطعمة إلى تقدّم اليوم المختار. اضغط + للإضافة، واضغط ☆ لتثبيت الطعام في المفضلة.</p><div id="qal"></div><div class="acts"><button class="btn o" id="qau">↶ تراجع عن آخر إضافة</button><button class="btn" id="qac">إغلاق</button></div></div></div>
 <div class="sheet" id="fds"><div class="sp"><h2> اختر أكلك المفضل</h2><p class="hint">أزل ما لا يناسبك ولن يدخل في برنامجك. يمكنك تغييره في أي وقت.</p><div id="fdl"></div><button class="btn" id="fdok" style="margin-top:12px;position:sticky;bottom:0">تم</button></div></div>
 <div class="sheet" id="shs"><div class="sp"><h2> قائمة مشتريات الأسبوع</h2><p class="hint">الكميات للشراء (قبل الطبخ) وتقريبية. المس الصنف عند شرائه.</p><div class="shbar"><b id="shp"></b><label class="sw2"><input type="checkbox" id="shhb"><span>إخفاء ما تم شراؤه</span></label></div><div id="shl"></div><div class="pa" style="margin-top:12px"><button class="btn" id="shsend"> إرسال / مشاركة</button><button class="btn o" id="shcopy"> نسخ</button></div></div></div>
@@ -726,7 +726,7 @@ function swapFood(old,idx){const s=gsw(),E=exSet(),nf=FD[idx];let n=0,fb=0;
 function swapAll(mi,ri,idx){const s=gsw();for(let d=0;d<PLAN.length;d++){const ml=PLAN[d][mi];if(!ml||ml.open||!ml.rows[ri])continue;applySwap(d,mi,ri,idx,false);s.k[d+'|'+mi+'|'+ri]=idx}localStorage.setItem('lf_sw',JSON.stringify(s));renderPlan()}
 function applySwap(d,mi,ri,idx,save){const ml=PLAN[d][mi],row=ml.rows[ri],nf=FD[idx];ml.rows[ri]=[nf,amtFor(nf,row[2],row[1]),row[2]];ml.t=sumT(ml.rows);if(save){const s=gsw();s.k[d+'|'+mi+'|'+ri]=idx;localStorage.setItem('lf_sw',JSON.stringify(s));renderPlan()}}
 function reapply(){const s=gsw();Object.keys(s.k).forEach(k=>{const[d,mi,ri]=k.split('|').map(Number);const ml=PLAN[d]&&PLAN[d][mi];if(ml&&!ml.open&&ml.rows[ri])applySwap(d,mi,ri,s.k[k],false)})}
-let SWK=null,SWM='food';
+let SWK=null,SWM='one';
 const swOcc=x=>{let n=0;PLAN.forEach(day=>day.forEach(ml=>{if(!ml.open)ml.rows.forEach(r=>{if(r[0]===x)n++})}));return n};
 function openSwap(d,mi,ri){SWK={d,mi,ri};fillSw();$('sws').classList.add('on')}
 function fillSw(){const{d,mi,ri}=SWK,ml=PLAN[d][mi],row=ml.rows[ri],x=row[0],E=exSet();
