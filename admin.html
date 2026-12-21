@@ -54,7 +54,7 @@ details{margin:8px 0;background:rgba(255,255,255,.04);border-radius:16px;padding
 <script>
 const $=id=>document.getElementById(id),KEY=typeof API_KEY!=='undefined'?API_KEY:'',DB=String(DB_URL).replace(/\/$/,''),EM=typeof ADMIN_EMAIL!=='undefined'?ADMIN_EMAIL:'admin@leanfuel.app';
 const PL={30:'شهر',90:'3 أشهر',365:'سنة',0:'دائم'},DUR=[30,90,365,0],AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-const P1={n:'المدرب ياسين قلعي',p:60},P2={n:'مسؤول التطبيق حمومي عبدالنور',p:40};
+const P1={n:'المدرب',p:60},P2={n:'مسؤول التطبيق',p:40};
 const fm=n=>Math.round(n).toLocaleString('en-US')+' دج',fd=t=>new Date(t).toLocaleDateString('ar-DZ');
 let TK='',RT='',EXP=0,CODES={},CFG={prices:{30:0,90:0,365:0,0:0}},TAB='active';
 const toast=m=>{$('ts').textContent=m;$('ts').classList.add('on');setTimeout(()=>$('ts').classList.remove('on'),1400)};
@@ -72,7 +72,7 @@ const leftD=o=>o.dur&&o.claim?Math.ceil((o.claim.t+o.dur*864e5-Date.now())/864e5
 const ST={soon:'تنتهي قريبًا',active:'فعّالة',issued:'مُصدَرة (بانتظار التفعيل)',expired:'منتهية',stock:'المخزون',revoked:'ملغاة'},ORD=['active','issued','expired','stock','revoked'];
 function render(){const rows=money(),rev=rows.reduce((s,r)=>s+r.rev,0),n=rows.reduce((s,r)=>s+r.n,0),rn=rows.reduce((s,r)=>s+r.rn,0);
  $('sp').innerHTML=`<div class="sp"><span>إجمالي الإيراد (${n} اشتراك${rn?' · منها '+rn+' تجديد':''})</span><b>${fm(rev)}</b></div><div class="sp"><span>${P1.n}</span><b>${fm(rev*P1.p/100)}</b></div><div class="sp"><span>${P2.n}</span><b>${fm(rev*P2.p/100)}</b></div>`;
- $('tb').innerHTML='<tr><th>النوع</th><th>العدد</th><th>الإيراد</th><th>ياسين</th><th>عبدالنور</th></tr>'+rows.map(r=>`<tr><td>${PL[r.d]}</td><td>${r.n}</td><td>${fm(r.rev)}</td><td>${fm(r.rev*.7)}</td><td>${fm(r.rev*.3)}</td></tr>`).join('');
+ $('tb').innerHTML='<tr><th>النوع</th><th>العدد</th><th>الإيراد</th><th>المدرب</th><th>مسؤول التطبيق</th></tr>'+rows.map(r=>`<tr><td>${PL[r.d]}</td><td>${r.n}</td><td>${fm(r.rev)}</td><td>${fm(r.rev*P1.p/100)}</td><td>${fm(r.rev*P2.p/100)}</td></tr>`).join('');
  if(!$('pr').children.length)$('pr').innerHTML=DUR.map(d=>`<div><label class="hint">سعر ${PL[d]}</label><input type="number" inputmode="numeric" data-p="${d}" value="${CFG.prices[d]||''}" placeholder="0"></div>`).join('');
  const g={soon:[]};ORD.forEach(k=>g[k]=[]);Object.entries(CODES).forEach(([c,o])=>{const k=stt(o);g[k].push([c,o]);if(k==='active'&&leftD(o)<=7)g.soon.push([c,o])});
  $('st').innerHTML=`<div><b>${fm(rev)}</b><small>الإيراد</small></div><div><b>${g.active.length}</b><small>فعّالة</small></div><div><b style="color:${g.soon.length?'#ffb15c':'#39ff6e'}">${g.soon.length}</b><small>تنتهي قريبًا</small></div>`;
