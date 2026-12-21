@@ -54,7 +54,7 @@ details{margin:8px 0;background:rgba(255,255,255,.04);border-radius:16px;padding
 <script>
 const $=id=>document.getElementById(id),KEY=typeof API_KEY!=='undefined'?API_KEY:'',DB=String(DB_URL).replace(/\/$/,''),EM=typeof ADMIN_EMAIL!=='undefined'?ADMIN_EMAIL:'admin@leanfuel.app';
 const PL={30:'شهر',90:'3 أشهر',365:'سنة',0:'دائم'},DUR=[30,90,365,0],AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-const P1={n:'المدرب',p:60},P2={n:'مسؤول التطبيق',p:40};
+const P1={n:'المدرب',p:65},P2={n:'مسؤول التطبيق',p:35};
 const fm=n=>Math.round(n).toLocaleString('en-US')+' دج',fd=t=>new Date(t).toLocaleDateString('ar-DZ');
 let TK='',RT='',EXP=0,CODES={},CFG={prices:{30:0,90:0,365:0,0:0}},TAB='active';
 const toast=m=>{$('ts').textContent=m;$('ts').classList.add('on');setTimeout(()=>$('ts').classList.remove('on'),1400)};
