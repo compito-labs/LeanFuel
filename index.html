@@ -726,7 +726,7 @@ function swapFood(old,idx){const s=gsw(),E=exSet(),nf=FD[idx];let n=0,fb=0;
 function swapAll(mi,ri,idx){const s=gsw();for(let d=0;d<PLAN.length;d++){const ml=PLAN[d][mi];if(!ml||ml.open||!ml.rows[ri])continue;applySwap(d,mi,ri,idx,false);s.k[d+'|'+mi+'|'+ri]=idx}localStorage.setItem('lf_sw',JSON.stringify(s));renderPlan()}
 function applySwap(d,mi,ri,idx,save){const ml=PLAN[d][mi],row=ml.rows[ri],nf=FD[idx];ml.rows[ri]=[nf,amtFor(nf,row[2],row[1]),row[2]];ml.t=sumT(ml.rows);if(save){const s=gsw();s.k[d+'|'+mi+'|'+ri]=idx;localStorage.setItem('lf_sw',JSON.stringify(s));renderPlan()}}
 function reapply(){const s=gsw();Object.keys(s.k).forEach(k=>{const[d,mi,ri]=k.split('|').map(Number);const ml=PLAN[d]&&PLAN[d][mi];if(ml&&!ml.open&&ml.rows[ri])applySwap(d,mi,ri,s.k[k],false)})}
-let SWK=null,SWM='food';
+let SWK=null,SWM='one';
 const swOcc=x=>{let n=0;PLAN.forEach(day=>day.forEach(ml=>{if(!ml.open)ml.rows.forEach(r=>{if(r[0]===x)n++})}));return n};
 function openSwap(d,mi,ri){SWK={d,mi,ri};fillSw();$('sws').classList.add('on')}
 function fillSw(){const{d,mi,ri}=SWK,ml=PLAN[d][mi],row=ml.rows[ri],x=row[0],E=exSet();
