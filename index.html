@@ -496,14 +496,11 @@ setTimeout(end,14000)})();</script>
  <div class="row"><div><label>العمر (سنة)</label><input id="age" type="number" inputmode="numeric" placeholder="25"><div class="fh" id="h-age"></div></div><div><label>الوزن (كغ)</label><input id="wt" type="number" inputmode="decimal" placeholder="75"><div class="fh" id="h-wt"></div></div></div>
  <div class="row"><div><label>الطول (سم)</label><input id="ht" type="number" inputmode="numeric" placeholder="175"><div class="fh" id="h-ht"></div></div><div><label>الدهون % (اختياري)</label><input id="bf" type="number" inputmode="decimal" placeholder="15"><div class="fh" id="h-bf"></div></div></div>
  <div class="fh" id="h-bmi" style="margin:-6px 0 10px"></div>
- <label>مستوى النشاط</label>
- <select id="act2" style="margin-bottom:14px">
- <option value="1.2">خامل – عمل مكتبي بلا رياضة</option>
- <option value="1.375">خفيف – تمرين 1–3 أيام أسبوعيًا</option>
- <option value="1.55" selected>متوسط – تمرين 3–5 أيام أسبوعيًا</option>
- <option value="1.725">عالٍ – تمرين 6–7 أيام أسبوعيًا</option>
- <option value="1.9">مرتفع جدًا – تمرين مكثف أو عمل بدني شاق</option>
- </select>
+ <label>العمل اليومي</label>
+ <div class="seg" id="job"><button data-v="0" class="on">مكتبي جالس</button><button data-v="0.1">حركة خفيفة</button><button data-v="0.25">عمل بدني شاق</button></div>
+ <label>التمرين أسبوعيًا</label>
+ <div class="seg" id="gym"><button data-v="1.2">لا أتمرن</button><button data-v="1.375">1–3 أيام</button><button data-v="1.55" class="on">3–5 أيام</button><button data-v="1.725">6–7 أيام</button></div>
+ <input type="hidden" id="act2" value="1.55">
  <label>هدفك</label>
  <div class="seg" id="goal"><button data-v="cut" class="on">تنشيف</button><button data-v="keep">تثبيت الوزن</button><button data-v="bulk">بناء نظيف</button></div>
  <label>عدد الوجبات يوميًا</label>
@@ -775,7 +772,7 @@ async function calc(auto){
  if(bad){e.textContent=M('صحّح الحقل الملوّن بالأحمر ثم أعد المحاولة.','Corrigez le champ en rouge puis réessayez.','Fix the field marked in red and try again.');const el=$(bad);try{el.scrollIntoView({block:'center',behavior:'smooth'});el.focus({preventScroll:true})}catch(_){}hap(40);return}
  if(typeof auto!=='number'&&chkBmi()&&!(await askM(M('مؤشر كتلة الجسم يبدو غير معتاد ('+(w/((h/100)*(h/100))).toFixed(1)+'). هل الوزن '+w+' كغ والطول '+h+' سم صحيحان؟','L\'IMC semble inhabituel ('+(w/((h/100)*(h/100))).toFixed(1)+'). Le poids '+w+' kg et la taille '+h+' cm sont-ils corrects ?','The BMI looks unusual ('+(w/((h/100)*(h/100))).toFixed(1)+'). Are '+w+' kg and '+h+' cm correct?'),M('متابعة','Continuer','Continue'),M('تعديل','Modifier','Edit'))))return;
  e.textContent='';
- if(typeof auto!=='number'){const ac=$('act2').options[$('act2').selectedIndex].text,gl={cut:M('تنشيف','Sèche','Cut'),keep:M('تثبيت الوزن','Maintien','Maintain'),bulk:M('بناء نظيف','Prise propre','Lean bulk')}[S.goal],sx=S.sex==='m'?M('ذكر','Homme','Male'):M('أنثى','Femme','Female');
+ if(typeof auto!=='number'){const ac='نشاط '+af,gl={cut:M('تنشيف','Sèche','Cut'),keep:M('تثبيت الوزن','Maintien','Maintain'),bulk:M('بناء نظيف','Prise propre','Lean bulk')}[S.goal],sx=S.sex==='m'?M('ذكر','Homme','Male'):M('أنثى','Femme','Female');
  const msg=M('راجع بياناتك قبل الحساب:\n\nالجنس: '+sx+'\nالعمر: '+age+' سنة\nالوزن: '+w+' كغ\nالطول: '+h+' سم'+(bf!==null?'\nنسبة الدهون: '+bf+' %':'')+'\nالنشاط: '+ac+'\nالهدف: '+gl+'\nعدد الوجبات: '+S.mc+'\n\n كل حساب يُخصم من حصتك الشهرية ولا يُسترجع. هل البيانات صحيحة؟',
  'Vérifiez vos données :\n\nSexe : '+sx+'\nÂge : '+age+' ans\nPoids : '+w+' kg\nTaille : '+h+' cm'+(bf!==null?'\nMasse grasse : '+bf+' %':'')+'\nActivité : '+ac+'\nObjectif : '+gl+'\nRepas : '+S.mc+'\n\n Chaque calcul consomme votre quota mensuel et n\'est pas remboursé. Les données sont-elles correctes ?',
  'Check your details:\n\nSex: '+sx+'\nAge: '+age+'\nWeight: '+w+' kg\nHeight: '+h+' cm'+(bf!==null?'\nBody fat: '+bf+' %':'')+'\nActivity: '+ac+'\nGoal: '+gl+'\nMeals: '+S.mc+'\n\n Each calculation uses one of your monthly calculations and cannot be undone. Are these details correct?');
@@ -1107,5 +1104,5 @@ show();verify();if(WA){$('wal').innerHTML='<a class="btn o s" style="text-decora
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 
 </script>
-</body>
+<script>['job','gym'].forEach(id=>{const el=document.getElementById(id);if(!el)return;el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const j=+document.querySelector('#job .on').dataset.v,g=+document.querySelector('#gym .on').dataset.v;document.getElementById('act2').value=Math.min(1.9,g+j).toFixed(3)})})</script></body>
 </html>
