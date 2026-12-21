@@ -11,6 +11,12 @@
 #mbtn-lock{position:fixed;right:14px;top:max(env(safe-area-inset-top),44px);z-index:60;width:48px;height:48px;border-radius:50%;border:1px solid rgba(57,255,110,.38);background:rgba(255,255,255,.07);color:var(--cream);cursor:pointer;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 18px rgba(57,255,110,.18),inset 0 1px 0 rgba(255,255,255,.18);display:grid;place-items:center;padding:0;transition:transform .2s,box-shadow .2s}
 #mbtn-lock:active{transform:scale(.92)}
 #mbtn-lock svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* Unified glass toolbar on first screen: install | language + music */
+#lockbar{position:fixed;top:max(env(safe-area-inset-top),14px);left:14px;right:14px;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:26px;border:1px solid rgba(57,255,110,.25);background:rgba(255,255,255,.06);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 8px 24px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.15)}
+#lockbar .ins{position:static}
+#lockbar .lockbar-end{display:flex;align-items:center;gap:8px}
+#lockbar .lng{position:static;height:40px;border-radius:20px;padding:0 12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:var(--cream)}
+#lockbar #mbtn-lock{position:static;width:40px;height:40px;flex:0 0 40px}
 #mbtn.off{color:var(--mu);border-color:rgba(255,255,255,.16);box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
 #mbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* قائمة الأطعمة المفضلة – بطاقات كبيرة */
@@ -444,8 +450,7 @@ setTimeout(end,14000)})();</script>
 <div class="veil"></div>
 
 <section id="lock" class="hide">
-<button class="ins" id="inst2">📲 تثبيت</button>
-<button id="mbtn-lock" type="button" aria-label="إطفاء الموسيقى"></button>
+<div id="lockbar"><button class="ins" id="inst2">📲 تثبيت</button><span class="lockbar-end"><span id="lock-lang"></span><button id="mbtn-lock" type="button" aria-label="إطفاء الموسيقى"></button></span></div>
 <div class="hero2">
   <img class="lg0" src="assets/icons/icon-512.png" alt="FORMA">
   <h1>FORMA</h1>
@@ -1089,7 +1094,7 @@ try{const p=JSON.parse(localStorage.getItem('lf_p'));if(p&&p.sd&&status()&&$('ag
 try{const sg=JSON.parse(localStorage.getItem('lf_seg'));if(sg){Object.assign(S,sg);[['sex',S.sex],['goal',S.goal],['mc',S.mc]].forEach(([id,v])=>$(id).querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v==v)))}}catch(e){}
 try{const d=gdr();Object.entries(d).forEach(([k,v])=>{const el=$(k);if(el&&k!=='code')el.value=v});const lc=localStorage.getItem('lf_lastcode');$('code').value=d.code||lc||''}catch(e){}
 wRenderLog();wRender();rRender();remCheck();
-document.getElementById('lock').appendChild(langSel());(()=>{const t=document.querySelector('.top'),p=$('sub');t.insertBefore(langSel(),p)})();
+document.getElementById('lock-lang').appendChild(langSel());(()=>{const t=document.querySelector('.top'),p=$('sub');t.insertBefore(langSel(),p)})();
 try{const n=JSON.parse(localStorage.getItem('lf_nm')||'{}');$('fn').value=n.f||'';$('ln').value=n.l||''}catch(e){}
 ['fn','ln'].forEach(i=>$(i).addEventListener('input',()=>localStorage.setItem('lf_nm',JSON.stringify({f:$('fn').value,l:$('ln').value}))));
 show();verify();if(WA){$('wal').innerHTML='<a class="btn o s" style="text-decoration:none;display:inline-block;margin-bottom:10px" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent('مرحبًا، أريد الحصول على كود اشتراك FORMA')+'">💬 احصل على كودك عبر واتساب</a>';$('wal').classList.remove('hide')}
