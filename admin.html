@@ -87,7 +87,7 @@ function render(){const rows=money(),rev=rows.reduce((s,r)=>s+r.rev,0),n=rows.re
 async function load(){CODES=await api('GET','/codes')||{};let c=await api('GET','/cfg');if(!c){try{c=JSON.parse(localStorage.getItem('cfgd'))}catch(e){}}if(c&&c.prices)CFG.prices=Object.assign({},CFG.prices,c.prices);$('pr').innerHTML='';render()}
 $('go').onclick=async()=>{const e=$('le');e.textContent='';if(!KEY||KEY.startsWith('PUT'))return e.textContent='ضع مفتاح API_KEY في js/config.js أولًا.';try{$('go').disabled=true;await login($('pw').value);$('lg').classList.add('hide');$('ap').classList.remove('hide');await load()}catch(x){e.textContent='كود الإدارة غير صحيح أو الإعداد ناقص ('+x.message+').'}$('go').disabled=false};
 let DP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e});$('ins').onclick=$('ins2').onclick=()=>{if(DP){DP.prompt();DP=null}else alert('لتثبيت اللوحة: من قائمة المتصفح (⋮ أو زر المشاركة) اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».')};
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+/* Admin does not register the FORMA service worker: notifications belong to index.html only. */
 $('pw').onkeydown=e=>e.key==='Enter'&&$('go').click();
 $('rf').onclick=()=>load().then(()=>toast('✓ تم التحديث')).catch(()=>alert('تعذّر التحديث'));
 $('per').onchange=render;$('fq').oninput=render;$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){TAB=b.dataset.t;render()}};
