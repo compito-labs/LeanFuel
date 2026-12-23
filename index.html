@@ -104,6 +104,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
 <script>try{["lf_dev","lf_act","lf_start"].forEach(k=>{if(!localStorage.getItem(k)){const m=document.cookie.match(new RegExp("(?:^|; )"+k+"=([^;]*)"));if(m)localStorage.setItem(k,decodeURIComponent(m[1]))}})}catch(e){}</script>
+<script>try{if(/\/$/.test(location.pathname))location.replace(location.pathname+"index.html"+location.search+location.hash)}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
@@ -1062,12 +1063,12 @@ $('wgl').onclick=e=>{const b=e.target.closest('.gls');if(!b)return;const n=+b.da
 const RD=['08:00','13:00','16:30','20:00'],gR=()=>{try{return JSON.parse(localStorage.getItem('lf_rem'))||{}}catch(e){return{}}},sR=r=>localStorage.setItem('lf_rem',JSON.stringify(r));
 function rRender(){const r=gR();$('ron').checked=!!r.on;$('rwt').checked=!!r.water;$('rtimes').innerHTML=(r.t||RD).map((v,i)=>`<input type="time" data-i="${i}" value="${v}">`).join('')}
 async function rPerm(){if(!('Notification' in window)){toast('متصفحك لا يدعم التنبيهات.');return false}if(Notification.permission==='default')await Notification.requestPermission();if(Notification.permission!=='granted'){toast('فعّل إذن الإشعارات للتطبيق من إعدادات الهاتف.');return false}pushReg();return true}
-async function pushReg(){try{const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub){const k=Uint8Array.from(atob(VAPID_KEY.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k})}const r=gR(),times=(r.t||RD).map((t,i)=>({time:t,label:'وجبة '+(i+1)}));const id=localStorage.getItem('lf_dev')||'dev';await fetch(DBU+'/pushClients/'+id+'.json',{method:'PUT',body:JSON.stringify({sub:sub.toJSON(),times})})}catch(e){}}
+async function pushReg(){try{const reg=await navigator.serviceWorker.register('sw.js',{scope:'./index.html'});await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub){const k=Uint8Array.from(atob(VAPID_KEY.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k})}const r=gR(),times=(r.t||RD).map((t,i)=>({time:t,label:'وجبة '+(i+1)}));const id=localStorage.getItem('lf_dev')||'dev';await fetch(DBU+'/pushClients/'+id+'.json',{method:'PUT',body:JSON.stringify({sub:sub.toJSON(),times})})}catch(e){}}
 ['ron','rwt'].forEach(id=>$(id).onchange=async()=>{const r=gR();if($(id).checked&&!(await rPerm())){$(id).checked=false;return}r[id==='ron'?'on':'water']=$(id).checked;sR(r)});
 $('rtimes').oninput=e=>{const r=gR();r.t=r.t||RD.slice();r.t[+e.target.dataset.i]=e.target.value;sR(r);pushReg()};
 const am=(t,m)=>{const[h,n]=t.split(':').map(Number),x=h*60+n+m;return String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
 function pop(t,b){const o=document.createElement('div');o.className='adl';o.innerHTML='<div class="adb" role="dialog" aria-modal="true"><h3 style="margin:0 0 8px;font-family:Lalezar,Changa,Tahoma,sans-serif"></h3><p style="margin:0 0 16px;line-height:1.8"></p><div class="ada"><button class="ado">تم</button></div></div>';o.querySelector('h3').textContent=t;o.querySelector('p').textContent=b;const c=()=>{o.classList.remove('on');setTimeout(()=>o.remove(),200)};o.querySelector('.ado').onclick=c;o.onclick=e=>{if(e.target===o)c()};document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));hap&&hap([30,60,30])}
-function notify(t,b){pop(t,b);navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(g=>g?g.showNotification(t,{body:b,icon:'assets/icons/icon-192.png',badge:'assets/icons/icon-192.png',tag:t}):new Notification(t,{body:b})).catch(()=>{})}
+function notify(t,b){pop(t,b);navigator.serviceWorker&&navigator.serviceWorker.getRegistration('./index.html').then(g=>g?g.showNotification(t,{body:b,icon:'assets/icons/icon-192.png',badge:'assets/icons/icon-192.png',tag:t}):new Notification(t,{body:b})).catch(()=>{})}
 function remCheck(){const r=gR();if(!(r.on||r.water)||!('Notification' in window)||Notification.permission!=='granted')return;const n=new Date(),hm=n.toTimeString().slice(0,5),day=dayK(n.getTime());r.f=r.f||{};
  const fire=(k,t,b)=>{if(r.f[k]===day)return;r.f[k]=day;sR(r);notify(t,b)};
  if(r.on)(r.t||RD).forEach((t,i)=>{if(hm>=t&&hm<=am(t,10)&&t<=am(t,10))fire('m'+i,' وقت وجبتك','حان موعد وجبتك. افتح FORMA لترى ما تأكله.')});
@@ -1101,7 +1102,7 @@ document.getElementById('lock-lang').appendChild(langSel());(()=>{const t=docume
 try{const n=JSON.parse(localStorage.getItem('lf_nm')||'{}');$('fn').value=n.f||'';$('ln').value=n.l||''}catch(e){}
 ['fn','ln'].forEach(i=>$(i).addEventListener('input',()=>localStorage.setItem('lf_nm',JSON.stringify({f:$('fn').value,l:$('ln').value}))));
 show();verify();if(WA){$('wal').innerHTML='<a class="btn o s" style="text-decoration:none;display:inline-block;margin-bottom:10px" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent('مرحبًا، أريد الحصول على كود اشتراك FORMA')+'"> احصل على كودك عبر واتساب</a>';$('wal').classList.remove('hide')}
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+if('serviceWorker'in navigator&&location.protocol.startsWith('http')){(async()=>{try{const reg=await navigator.serviceWorker.register('sw.js',{scope:'./index.html'});await navigator.serviceWorker.ready;const regs=await navigator.serviceWorker.getRegistrations();for(const r of regs){if(r.scope!==reg.scope&&new URL(r.scope).pathname.endsWith('/LeanFuel/'))await r.unregister()}if(Notification.permission==='granted')pushReg()}catch(e){}})()}
 
 </script>
 <script>['job','gym'].forEach(id=>{const el=document.getElementById(id);if(!el)return;el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const j=+document.querySelector('#job .on').dataset.v,g=+document.querySelector('#gym .on').dataset.v;document.getElementById('act2').value=Math.min(1.9,g+j).toFixed(3)})})</script></body>
