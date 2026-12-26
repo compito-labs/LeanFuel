@@ -35,7 +35,7 @@ try {
 try {
   webpush.setVapidDetails(
     'mailto:admin@leanfuel.app',
-    'BIgzqePwPq8S1b1smGQRYZqVh_tpLdHL9e1Gdozzy6OHFK6SDcPt-iAa8b--hXKEs2n-PUoyKPrRuHomyesjT1M',
+    'BAJjd1IpBogBJ4RTZ6JFHyal0vB6C1UKMXGlbE1FfDmS5bucBrZTJuCkrE-DQtZRygjPdLDVWIL6PR81p1iTtl8',
     vapidPrivate
   );
 } catch (e) {
